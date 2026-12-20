@@ -65,6 +65,24 @@ def load(raw):
     except (KeyError, TypeError, IndexError, OSError, ET.ParseError) as error:
         raise ValueError("workbook structure not supported") from error
 
+def cell_snapshot(cell):
+    from datetime import date, datetime, time, timedelta
+    from openpyxl.cell.rich_text import CellRichText
+    from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
+    value = cell.value
+    if isinstance(value, ArrayFormula):
+        value = {"type": "array_formula", "expression": value.text, "range": value.ref}
+    elif isinstance(value, DataTableFormula):
+        value = {"type": "data_table_formula", "range": value.ref,
+                 "details": "Source only; not recalculated."}
+    elif isinstance(value, (date, datetime, time)):
+        value = value.isoformat()
+    elif isinstance(value, (CellRichText, timedelta)):
+        value = str(value)
+    elif type(value) not in (str, int, float, bool, type(None)):
+        raise ValueError("unsupported cell type in requested range")
+    return {"cell": cell.coordinate, "kind": cell.data_type, "value": value}
+
 def inspect_file(source, sheet=None, bounds=None):
     if (sheet is None) != (bounds is None):
         raise ValueError("sheet and range must be supplied together")
@@ -79,9 +97,7 @@ def inspect_file(source, sheet=None, bounds=None):
         if not (1 <= c1 <= c2 <= 16384 and 1 <= r1 <= r2 <= 1048576 and (c2-c1+1)*(r2-r1+1) <= 500):
             raise ValueError("range must contain at most 500 valid cells")
         rows = book[sheet].iter_rows(min_row=r1, max_row=r2, min_col=c1, max_col=c2)
-        report["cells"] = [{"cell": c.coordinate, "kind": c.data_type,
-                            "value": c.value if type(c.value) in (str,int,float,bool,type(None)) else str(c.value)}
-                           for row in rows for c in row]
+        report["cells"] = [cell_snapshot(c) for row in rows for c in row]
     book.close()
     return report
 

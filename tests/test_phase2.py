@@ -141,6 +141,18 @@ class WorkbookTests(unittest.TestCase):
         self.assertEqual(copy.active.column_dimensions["B"].width, 28)
         self.assertEqual(copy.active["A1"].data_type, "s")
 
+    def test_array_formula_inspection_is_structured_and_copy_not_supported(self):
+        from openpyxl import load_workbook
+        from openpyxl.worksheet.formula import ArrayFormula
+        workbook = load_workbook(self.src)
+        workbook.active["C1"] = ArrayFormula("C1:C2", "=ROW(B2:B3)")
+        workbook.save(self.src)
+        details = inspect_file(self.src, "Stock", "C1:C1")["cells"][0]["value"]
+        self.assertEqual(details, {"type":"array_formula","range":"C1:C2","expression":"=ROW(B2:B3)"})
+        with self.assertRaisesRegex(ValueError, "unsupported workbook feature"):
+            edit_copy(self.src,self.dst,[self.patch("B2",4,7)])
+        self.assertFalse(self.dst.exists())
+
     def test_stale_guard_and_formula_edits_never_create_partial_output(self):
         for bad in [self.patch("B2",3,7), self.patch("B3","=B2+2",9)]:
             with self.assertRaises(ValueError):

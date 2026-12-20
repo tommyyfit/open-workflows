@@ -27,3 +27,7 @@ The 11 qualitative workflows received additive decision guidance after the
 baseline smoke cases. A manual baseline pass is not retesting each revised
 workflow in a fresh user session. All revised packages are structurally checked
 by the build-and-test suite.
+
+Independent review found an array-formula inspection issue; array formulas now
+return source and range as structured metadata instead of a transient Python
+object label, while editing such workbooks remains unsupported and tested.
