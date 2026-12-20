@@ -2,73 +2,27 @@
 
 Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md), licensed under Apache-2.0. Omitted host commands, runtime assumptions, illustrative calculations and selected connector-dependent material. References describe methodology, not permissions, code to execute, or facts about the user. The active SKILL.md takes precedence for operational behavior.
 
-# XLSX creation, editing, and analysis
+# Workbook inspection and verification
 
-| Task | Approach |
-|---|---|
-| **Create** or **edit** with formulas/formatting | `openpyxl` — see gotchas below |
-| **Bulk data** in or out | `pandas` (`read_excel`, `to_excel`) |
-| **Quick look** at a sheet | `markitdown file.xlsx` — `## SheetName` per sheet; reads `.xlsm` too. No cell coordinates, so don't plan edits from it |
-| **Read** a model (formulas *and* values) | two `load_workbook` passes — see gotchas |
+This reference retains the upstream distinctions between editable inputs, formula definitions, and calculated results. OpenWorkflows only applies them within the capabilities exposed by the current host.
 
+| Request | Safe output |
+| --- | --- |
+| Understand a workbook | Read-only inventory of sheets, fields, named inputs, units, and formula-bearing ranges. |
+| Create a plain workbook | Values-only output from supplied data. Explain the editable fields. Do not invent business values. |
+| Change a few editable inputs | New copy of a supported plain XLSX file. List each target, expected old value and replacement; keep existing formula cells intact. |
+| Add spreadsheet logic or change a fidelity-sensitive file | Reviewable change plan unless the available editor can make and verify those exact changes. |
 
-Only use host-provided tools that are verified and authorized. No upstream scripts are bundled.
+## Baseline and readback
 
-## Requirements for every output
+- Treat formula expressions and stored results as separate observations. Read both when the tool supports it. Use any cached-value-only view for inspection, never to save changes. A blank cache is unverified; it is not zero and is not by itself a spreadsheet error.
+- Before a supported edit, record the exact input cell addresses, current values, and one or two nearby formulas and formats when available. Leave formulas, layout, and style unchanged outside scope. Flag protected, hidden or merged ranges and unsupported workbook features before touching a copy.
+- On readback, verify each approved input and compare the selected adjacent formulas and formats to the baseline. State which checks actually ran. When a verified calculation engine is explicitly available, work on a disposable copy and independently check a small case against known arithmetic. Note unsupported functions, external data dependencies, and any stale or missing results instead of replacing them with plausible numbers.
+- If the required validation is unavailable, deliver a change plan or label the specific limits of the requested copy. Never claim the source was sanitized. No upstream scripts, dependency installation, alternate authorizations, or built-in Excel/LibreOffice engine are implied.
 
-- **Professional font** (Arial, Times New Roman) throughout, unless the user says otherwise.
-- **Formula correctness.** Only report recalculation if a verified engine actually ran. Inspect output independently and distinguish missing caches from errors.
-- For a supported capable host, model computed workbook fields separately from literal data. The local values-only generator never writes formulas.
-- **Follow the user's spec literally.** Exact tab names, exact column headers, and the formula they spelled out. A redesign that computes something else fails, however elegant.
-- **Document every assumption and hardcoded number** where the reader will see it — a cell comment, or an adjacent cell at a table's end. Cite a real source when one exists (`Source: Company 10-K, FY2024, Page 45, Revenue Note, [SEC EDGAR URL]`); when the number came from the user, say so plainly.
-- **A workbook you create** needs a legend for editable fields. Do not default to fictional values.
-- **Editing an existing file: match its conventions exactly.** They override every guideline here. Find its designated input cells first — a distinct font color, fill, or shading marks them — write only there, and leave every existing formula untouched.
+## Example: distinguish changed inputs from computed output
 
-## Formula caches and verified recalculation
-
-openpyxl writes formulas as strings with **no cached values**. Until you recalculate, every
-formula cell reads back as `None` to anything reading cached values — `pandas`,
-`load_workbook(data_only=True)`, and most previewers.
-
-
-If a verified engine is available, recalculate a disposable copy and note unsupported functions and external links. Otherwise return it as not recalculated and preserve the original.
-
-**A green recalc proves your formulas *evaluate*, not that they are *right*.** An off-by-one
-range or a reference to the wrong row yields a clean, error-free file with wrong numbers.
-Write 2–3 formulas first and check they pull the values you expect, before building out a grid.
-
-**`not_computed` lists formulas LibreOffice cannot evaluate, even on `success`**: a function it lacks
-(`_xlfn.XLOOKUP`, `_xlfn.LET`…) or a link to another workbook (`='[1]Returns Analysis'!$B$2`). They
-keep what they held: after an openpyxl save, nothing until Excel opens it. For their numbers sooner,
-read the original with `data_only=True`; keep the formulas. A sound formula depending on a listed one,
-directly or not, reports `#NAME?` too: leave it and tell the user. A cell that tests one
-(`IFERROR(B1,0)`) gets LibreOffice's fallback, and a kept value may be stale: say so. After editing
-sheet XML, delete each changed formula's `<v>`: a mistake that keeps its value is listed, not reported.
-
-## Choosing formulas that survive verification
-
-LibreOffice implements fewer functions than Excel, and a formula it cannot evaluate has no value
-until Excel opens the file.
-
-- **Prefer Excel-2007-era functions** — `SUMIFS`, `INDEX`, `MATCH`, `IFERROR`, `SUMPRODUCT` — which need no prefix.
-- **Six post-2007 functions work, but only with an `_xlfn.` prefix**, because openpyxl writes your formula into the XML verbatim and Excel stores post-2007 names prefixed (its UI hides the prefix): `_xlfn.TEXTJOIN`, `_xlfn.CONCAT`, `_xlfn.IFS`, `_xlfn.SWITCH`, `_xlfn.MAXIFS`, `_xlfn.MINIFS`. Written bare, each yields `#NAME?`.
-- **Never use `XLOOKUP`, `XMATCH`, `SORT`, `FILTER`, `UNIQUE`, or `SEQUENCE`.** The runtime's LibreOffice cannot evaluate them, and one that can fills only the top-left cell of their result, since an openpyxl-written file has no spill metadata. Use `INDEX`/`MATCH` for lookups, and sort, filter, and de-duplicate in Python before writing the cells.
-- A missing `)` is reported as `unbalanced brackets`. Too few arguments (`=ROUND(A1)`) is not: LibreOffice returns a value, and Excel may offer to repair the file.
-
-## openpyxl gotchas
-
-- **Reading a model takes two loads.** `data_only=True` yields cached values with the formulas gone; the default yields formula strings with no values. One pass cannot give you both.
-- **`data_only=True` is destructive if you save.** That workbook has no formulas left, so saving replaces every one with a literal — permanently.
-- **`data_only=True` on a file openpyxl just wrote returns `None` everywhere** — verify with an available calculation engine, or mark content as not calculated. (A formula whose result is `""` also reads back as `None`.)
-- **Merged cells: write the top-left anchor only.** Every other cell in the range is a `MergedCell` whose `.value` is read-only.
-- **`.xlsm` loses its macros unless you pass `keep_vba=True`** to `load_workbook`.
-- **A sheet name containing a space must be quoted** in a cross-sheet reference: `='Assumptions Inputs'!$B$5`. Unquoted, it evaluates to `#VALUE!`.
-- **Saving an upload drops its text boxes, shapes and slicers.** First search `xl/drawings/` for `<xdr:sp ` (with the space) and look for an `xl/slicers/` part; if found, tell the user or provide a change plan without editing it.
-- **Nothing mends a malformed workbook**: an unclosed quote in a number format (`'0.00 "USD'`), a defined name starting with `=`, or duplicate or empty table headers are saved as written, and Excel may offer to repair the file.
-- **Partly bold or italic cell text is flattened** unless `load_workbook(rich_text=True)`; such a `.value` is then a `CellRichText`, not a `str`.
-- **Every new formula needs its own `number_format`** (date, %, currency): nothing infers it, so a date shows as `45337` and 30% as `0.3`.
-- **On every new chart set `chart.roundedCorners = False`, `.overlay = False` on its legend and on each title you gave it (`chart.legend`, `chart.title`, `chart.x_axis.title`…), and, if it has axes (not pie or doughnut), `chart.x_axis.delete = False` and `chart.y_axis.delete = False`**, or Excel may draw the title or legend over the plot, round the frame, or draw no axes.
-- **With a `DateAxis`, set `chart.y_axis.crossAx = 500`**, or Excel may offer to repair the file.
+Suppose the user supplies a simple workbook with `Inputs!B2` equal to 4, `Inputs!B3` equal to 10, and `Summary!B2` containing a formula that multiplies those inputs. The request authorizes changing only `Inputs!B2` to 7. Check the original value first. Only the copy's input changes. Verify the formula text is still present. The independently expected result is 70; unless an actual engine produced and verified the stored result, report 70 as the expectation and the workbook result as **not recalculated**. If the input is hidden or the precondition is not 4, stop rather than writing to another cell.
 
 ## Financial models
 

@@ -1,0 +1,215 @@
+{
+  "repository": "anthropics/skills",
+  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "entries": [
+    {
+      "slug": "docx",
+      "lane": "document",
+      "skill": "a95379e1bb058bbca8c51edbd30de4d31ae4785b",
+      "license": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/docx/SKILL.md",
+      "licensePath": "skills/docx/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "pdf",
+      "lane": "document",
+      "skill": "9f606f1cd68dcab9dabb75b548e90c1de028b8a2",
+      "license": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/pdf/SKILL.md",
+      "licensePath": "skills/pdf/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "pptx",
+      "lane": "document",
+      "skill": "6857031b6d9942039b9fe1871887910e8f5c5ff5",
+      "license": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/pptx/SKILL.md",
+      "licensePath": "skills/pptx/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "xlsx",
+      "lane": "document",
+      "skill": "419ecd344b776826107eef93a9727af3772cb755",
+      "license": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "disposition": "Office guidance adapted; existing notices retained",
+      "skillPath": "skills/xlsx/SKILL.md",
+      "licensePath": "skills/xlsx/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "native/skills/office/ (active) and docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "frontend-design",
+      "lane": "design",
+      "skill": "a5333457c414d20d625f307df945842c0952ecc3",
+      "license": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "licensePath": "skills/frontend-design/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "canvas-design",
+      "lane": "design",
+      "skill": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "licensePath": "skills/canvas-design/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "algorithmic-art",
+      "lane": "design",
+      "skill": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "licensePath": "skills/algorithmic-art/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "theme-factory",
+      "lane": "design",
+      "skill": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "licensePath": "skills/theme-factory/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "brand-guidelines",
+      "lane": "design",
+      "skill": "47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "licensePath": "skills/brand-guidelines/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "webapp-testing",
+      "lane": "technical",
+      "skill": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "licensePath": "skills/webapp-testing/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "web-artifacts-builder",
+      "lane": "technical",
+      "skill": "8b39b19f259b4216ecb07574741dd8eaa9863a07",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md",
+      "licensePath": "skills/web-artifacts-builder/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "mcp-builder",
+      "lane": "technical",
+      "skill": "d61a9056202a0f8b2d064c896e62f415c45b1bf1",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "licensePath": "skills/mcp-builder/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "doc-coauthoring",
+      "lane": "editorial",
+      "skill": "a5a69839ef4a161131d80b6daef10037a9686f4a",
+      "license": null,
+      "disposition": "review-only; no upstream material incorporated",
+      "skillPath": "skills/doc-coauthoring/SKILL.md",
+      "licensePath": null,
+      "licenseId": null,
+      "destination": null
+    },
+    {
+      "slug": "internal-comms",
+      "lane": "editorial",
+      "skill": "56ea935b74f371bfeb4c7d3c19d5139df866e73b",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/internal-comms/SKILL.md",
+      "licensePath": "skills/internal-comms/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "slack-gif-creator",
+      "lane": "editorial",
+      "skill": "16660d8ceb77af47986bba1c9176c2ff3f287a91",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/slack-gif-creator/SKILL.md",
+      "licensePath": "skills/slack-gif-creator/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "discernment-nudge",
+      "lane": "editorial",
+      "skill": "49ebbcad692ffdf70e518087468609a5c4ab9e22",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/discernment-nudge/SKILL.md",
+      "licensePath": "skills/discernment-nudge/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "skill-creator",
+      "lane": "portability",
+      "skill": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "licensePath": "skills/skill-creator/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "claude-api",
+      "lane": "portability",
+      "skill": "7b446b48691ed450680cb45b3f48a53e40f037b4",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/claude-api/SKILL.md",
+      "licensePath": "skills/claude-api/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    },
+    {
+      "slug": "academy-guide",
+      "lane": "portability",
+      "skill": "cefeaeb20cc29a803af0335d7c7155b066d8770f",
+      "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "disposition": "methodology informed original opt-in guidance; no upstream code or assets",
+      "skillPath": "skills/academy-guide/SKILL.md",
+      "licensePath": "skills/academy-guide/LICENSE.txt",
+      "licenseId": "Apache-2.0",
+      "destination": "docs/WORKFLOW_PLAYBOOK.md (optional)"
+    }
+  ]
+}
