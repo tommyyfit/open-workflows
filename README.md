@@ -33,3 +33,14 @@ Python 3.10+; no third-party runtime dependencies. [Use in ChatGPT](adapters/cha
 - [Workbook change and validation plan](skills/office/README.md)
 
 Independent project. Not affiliated with Anthropic, OpenAI or any other provider. Financial and legal work is for informed human review, never automated advice or execution.
+
+## ChatGPT Dots and optional Skills
+
+See the [installation and usage guide](adapters/chatgpt/README.md#phase-2--chatgpt-dots).
+ChatGPT Dots uses a reusable attachment; it does not depend on native Skills,
+a server, MCP or an API key. Optional native Skills are instruction-only archive
+candidates for eligible accounts; actual installation has not been verified.
+
+Phase 2 local additions: HTML data coverage cards and numeric summaries, stricter
+DCF input handling, faster reconciliation for distinct amounts, and optional
+bounded .xlsx inspection/copy editing. No recalculation or external actions.

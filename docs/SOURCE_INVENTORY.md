@@ -26,3 +26,11 @@ Exact pinned directories; each primary skill was reviewed. Recursive trees and r
 - DCF includes a validator, troubleshooting and requirements for openpyxl and requests; the parent agent references market-data connectors. Our local model uses only user-supplied assumptions and the Python standard library, and never executes financial actions.
 - IP legal source is one skill in scope. Adjacent renewal tooling is not enabled. Missing rights evidence blocks or narrows drafting; nothing is sent.
 - XLSX includes scripts, a LibreOffice-based recalculation path, XML validators and standards schemas. This checkpoint supports a workbook review/change plan and creation of a new literal-value workbook; it does not edit existing files or recalculate formulas. Those upstream executables and schemas are not distributed.
+
+## Phase 2 provenance register
+
+[Machine-readable file register](source-inventory.json): 15 pinned capability directories,
+75 fetched and purpose-classified files (53 in XLSX), and 13 adjacent connector manifests
+listed separately. File bodies were classified, not line-by-line audited. All upstream
+source/code/prompts/assets are excluded from redistribution. The register is not a
+license grant or security certification.

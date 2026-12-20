@@ -9,3 +9,12 @@ The project's original code, instructions and fictional examples are Apache-2.0.
 Before importing any artifact, review its complete scoped licensing and notices, third-party terms, modification notices and redistribution rights. This is a technical provenance record, not legal advice.
 
 See [source inventory](SOURCE_INVENTORY.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
+## Phase 2 XLSX decision
+
+No borrowed OOXML schemas or Anthropic scripts ship with OpenWorkflows. The
+39 XLSX schema entries from ISO, ECMA and Microsoft in the source register
+are explicitly excluded; nested redistribution permission is not asserted.
+The optional plain-XLSX reader/editor uses a separately installed pinned
+openpyxl (MIT) and et-xmlfile (MIT), not bundled code. No upstream
+connector credentials, manifests or services are required.
