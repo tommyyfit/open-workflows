@@ -16,3 +16,8 @@ formulas in supported files, never calculated. No guarantee of byte-identical fo
 for arbitrary files: use simple plain .xlsx only; macros, external links, unsupported
 parts and fidelity-sensitive features are rejected for editing. The original is never
 opened for writing. The standard-library new-workbook generator remains unchanged.
+
+Editing is limited to simple copies and rejects known unsupported features; the
+readback check covers edited cells, not every possible Open XML feature. The output
+filesystem must support creating a hard link within the destination folder for
+atomic no-overwrite publication. If it does not, use a local supported folder.

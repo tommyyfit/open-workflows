@@ -1,4 +1,4 @@
-# Checkpoint evidence
+# Phase 1 baseline evidence
 
 - Python 3.12: 17 unittest cases passed; subtests exercise all fifteen contracts, missing required values, attempted extra fields, and output approvals. Business evidence and specialist judgments are not validated by these tests.
 - Finance fixture: L1 matches B1; L2 and B2 remain unmatched. The bank-minus-ledger movement is CZK 341.10. Duplicate candidates stay ambiguous.
