@@ -1,31 +1,70 @@
 # OpenWorkflows
 
-A portable plugin candidate with 15 individually discoverable professional Skills
-adapted from pinned Apache-licensed Anthropic projects. OpenWorkflows is independent
-and not endorsed by Anthropic or OpenAI.
+**Workflows for AI-assisted work you can check before acting.** Turn meeting notes into a call brief, two transaction exports into a reconciliation, or a messy table into a data-quality report. Each workflow tells you what inputs it needs, what to return, and what to flag for human review.
 
-The native experience starts with your request and supplied inputs. It does not
-prefill customer records, financial assumptions or prices. The earlier Markdown and
-JSON tools remain a compatibility layer for existing users and are not part of
-the native plugin archive.
+[Try it in ChatGPT](#try-it-in-chatgpt) · [Run the local demo](#run-the-local-demo) · [Browse the 15 workflows](#workflow-directory) · [Build or integrate](#build-or-integrate) · [Contribute](#contribute)
 
-- **[ChatGPT Dots Markdown handbook](adapters/chatgpt/OpenWorkflows-Dots.md):** read it directly on GitHub or attach it to a Dot chat. No installation or API key is needed.
-- **[Native plugin candidate](docs/NATIVE_PLUGIN.md):** build the portable bundle or
-  one Skill at a time; an archive is not an installation.
-- **[Local MCP companion](docs/NATIVE_PLUGIN.md#local-mcp-companion):** read-only
-  transaction reconciliation, supplied-assumption DCF and tabular data quality.
-  It is not a hosted ChatGPT connector. No accounts, writes or payments are built in.
-- **[Legacy local tools](docs/OFFICE_USAGE.md):** use your own files for XLSX/HTML and
-  the existing CLI. This path remains available, but is not the native product.
+## Try it in ChatGPT
 
-| Skills | Supported goal |
+**No plugin installation, ZIP or API key.** If your chat can read GitHub links, copy this prompt as-is:
+
+> Read the [OpenWorkflows Markdown handbook](https://github.com/tommyyfit/open-workflows/blob/main/adapters/chatgpt/OpenWorkflows-Dots.md) and use only its Sales workflow. These notes are fictional: A bakery owner wants a site that makes cake orders easier. Current orders come through Instagram DMs. The deadline and budget are unknown. Draft a short call brief with a goal, three discovery questions, and what we should not promise yet. Separate the supplied facts from open questions. Do not send anything. If you cannot open the handbook, tell me before drafting.
+
+If your chat cannot read the link, attach [this one Markdown file](https://raw.githubusercontent.com/tommyyfit/open-workflows/main/adapters/chatgpt/OpenWorkflows-Dots.md). For shorter context, use the [individual Sales instructions](native/skills/sales/SKILL.md) and [their methodology](native/skills/sales/references/upstream-methodology.md) instead. Use fictional or redacted inputs. This is manual use of the instructions, not automatic Skill activation.
+
+## Run the local demo
+
+With Python 3 installed, run this from a terminal. The demo uses fictional records and needs no package install, account or API key.
+
+```sh
+git clone https://github.com/tommyyfit/open-workflows.git
+cd open-workflows
+python3 scripts/benchmark_review.py
+```
+
+The example checks **120 matchable transaction pairs**, **20 ambiguous cases**, and **20 same-amount pairs in different currencies**. OpenWorkflows matched all 120 expected pairs with zero false matches, left the ambiguous cases for review, and did not join the cross-currency pairs. This is a [controlled fixture](docs/BENCHMARK.md), not a claim about real-world error rates or a comparison against ChatGPT.
+
+## Workflow directory
+
+| Workflow | What you get |
 | --- | --- |
-| Sales, Marketing, Support | Call prep, campaign briefs and evidence-led ticket triage |
-| Finance, Banking, Data | Reconciliation, supplied-assumption DCF and data coverage |
-| Legal, HR, Law | Contract review, offer drafting and counsel-review notice triage |
-| Operations, Product, Design | SOPs, testable specs and accessibility reviews |
-| Engineering, Small Business, Office | Defensive incident review, invoice draft review and workbook workflows |
+| [Banking](native/skills/banking/SKILL.md) | A DCF review based on supplied assumptions, with gaps called out |
+| [Data](native/skills/data/SKILL.md) | A data-quality or dashboard brief that distinguishes missing values from zeros |
+| [Design](native/skills/design/SKILL.md) | An accessibility review tied to observable evidence |
+| [Engineering](native/skills/engineering/SKILL.md) | A defensive incident review with known facts and next checks |
+| [Finance](native/skills/finance/SKILL.md) | Matched, unmatched and ambiguous transaction records for review |
+| [HR](native/skills/hr/SKILL.md) | An offer draft or checklist with uncertainties and approval points |
+| [Law](native/skills/law/SKILL.md) | An intake brief for counsel review; no filing or sending |
+| [Legal](native/skills/legal/SKILL.md) | A contract review tied to supplied clauses |
+| [Marketing](native/skills/marketing/SKILL.md) | A campaign brief with audience, message and measurement decisions |
+| [Office](native/skills/office/SKILL.md) | A workbook change plan with explicit validation steps |
+| [Operations](native/skills/operations/SKILL.md) | A runbook with owners, triggers and escalation points |
+| [Product](native/skills/product/SKILL.md) | A specification with acceptance criteria and open decisions |
+| [Sales](native/skills/sales/SKILL.md) | A call brief based on the facts you provide |
+| [Small Business](native/skills/small-business/SKILL.md) | An invoice follow-up draft you can review before sending |
+| [Support](native/skills/support/SKILL.md) | A ticket triage brief separating evidence from assumptions |
 
-[Source provenance](docs/source-provenance.json) · [Licensing decisions](docs/native-source-disposition.json) · [Connector map](docs/native-connector-map.md)
+## Build or integrate
 
-[Beginner quick start](docs/NATIVE_PLUGIN.md#start-without-installing-anything) · [Evaluation](docs/BENCHMARK.md) · [Security and privacy](docs/REVIEW_AND_PRIVACY.md) · [Project brief](docs/OPENAI_PROJECT_BRIEF.md)
+| Path | Use it when… | Setup |
+| --- | --- | --- |
+| **Markdown handbook** | You want to try a workflow in ChatGPT or a Dot without installing anything. | [Start in chat](#try-it-in-chatgpt) |
+| **Portable Skill packages** | Your host supports importing the package format and you want one Skill or the full bundle. | [Build and import guide](docs/NATIVE_PLUGIN.md#skills-package) |
+| **Local stdio MCP** | You want deterministic reconciliation, DCF or table summaries from a trusted local MCP client. | [Local MCP setup](docs/NATIVE_PLUGIN.md#local-mcp-companion) |
+| **Local CLI** | You want to inspect or copy supported XLSX files without sending them to chat. | [Office commands and limits](docs/OFFICE_USAGE.md) |
+
+The portable bundle does not configure or install the MCP server. The MCP companion is a separate **local** process, not a hosted ChatGPT connector. Install only where your host supports the format. Nothing here automatically connects accounts, sends messages, posts accounting entries, or grants permissions.
+
+## Verification and limits
+
+- **Verified locally:** tests cover the package builder, supplied-input calculations, workbook copy safeguards and the standalone handoff. The official MCP SDK exercised all three local tools, including invalid-input handling. [GitHub Actions](https://github.com/tommyyfit/open-workflows/actions) · [Verification notes](docs/BENCHMARK.md)
+- **Not verified:** live native installation in ChatGPT or Dots, automatic workflow routing in those hosts, adoption, or user time savings. The 90 evaluation scenarios are test cases, not 90 completed model runs.
+- **Privacy:** prompts and local tools do not override the host's data retention or permissions. Do not supply credentials, unnecessary personal data or untrusted workbooks. Use results as review material, not as professional financial or legal advice. [Safety boundaries](docs/REVIEW_AND_PRIVACY.md) · [Report a security issue](SECURITY.md)
+
+## Contribute
+
+A useful first contribution is a small fictional fixture that demonstrates a wrong match, a missing input, or an unclear result. Include the steps to reproduce it, the observed result, and what you expected. Run `python3 -m unittest discover -s tests -v` before opening a PR. See [Contributing](CONTRIBUTING.md) and the [evaluation protocol](docs/BENCHMARK.md#registered-protocol-for-the-host-comparison).
+
+[Apache-2.0 license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.json) · [Project brief](docs/OPENAI_PROJECT_BRIEF.md)
+
+Independent project. Not affiliated with or endorsed by Anthropic or OpenAI. Selected methods are adapted from pinned Apache-licensed sources; the repository records what was adapted and what was left out.
