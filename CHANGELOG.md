@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Included five original review-first Skills for project handoff, citation audit, meeting commitments, document comparison, and dataset reconciliation. Added 30 evaluation cases and a manual chat companion.
+
 - Fifteen original guided workflows, a provider-neutral CLI and a manual ChatGPT adapter.
 - Local ledger reconciliation and standalone DCF calculations.
 - Offline HTML data snapshots and creation of new XLSX sheets with literal values only.

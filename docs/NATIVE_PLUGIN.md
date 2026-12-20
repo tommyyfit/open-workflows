@@ -34,8 +34,8 @@ Build with a clean environment:
     
     python3 -m pip install -r requirements-packaging.txt
     mkdir -p dist/native
-    python3 scripts/build_portable_plugin.py --source native --version 0.3.0 --out dist/native/OpenWorkflows.zip
-    python3 scripts/build_portable_plugin.py --source native --version 0.3.0 --skill sales --out dist/native/OpenWorkflows-Sales.zip
+    python3 scripts/build_portable_plugin.py --source native --version 0.4.0 --out dist/native/OpenWorkflows.zip
+    python3 scripts/build_portable_plugin.py --source native --version 0.4.0 --skill sales --out dist/native/OpenWorkflows-Sales.zip
 
 On an eligible account with access to the private Plugin Creator or an applicable
 import surface, use the platform's supported private import mechanism. Verify that

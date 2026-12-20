@@ -4,11 +4,13 @@ Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://g
 
 # /accessibility-review
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see CONNECTORS.md in the OpenWorkflows repository connector map.
+Connector availability must be confirmed in the host. This guide does not enable any connector.
 
 Audit a design or page for WCAG 2.1 AA accessibility compliance.
 
-## WCAG 2.1 AA Quick Reference
+## Selected WCAG 2.1 A/AA checks
+
+Optional higher-level check: [2.5.5 Target Size](https://www.w3.org/TR/WCAG21/#target-size) is Level AAA (44 × 44 CSS pixels, with exceptions). Do not count it as a WCAG 2.1 AA failure.
 
 ### Perceivable
 - **1.1.1** Non-text content has alt text
@@ -20,7 +22,7 @@ Audit a design or page for WCAG 2.1 AA accessibility compliance.
 - **2.1.1** All functionality available via keyboard
 - **2.4.3** Logical focus order
 - **2.4.7** Visible focus indicator
-- **2.5.5** Touch target >= 44x44 CSS pixels
+
 
 ### Understandable
 - **3.2.1** Predictable on focus (no unexpected changes)
@@ -43,7 +45,7 @@ Audit a design or page for WCAG 2.1 AA accessibility compliance.
 
 ## Testing Approach
 
-1. Automated scan (catches ~30% of issues)
+1. Automated scan (flags some issues; manual checks remain necessary)
 2. Keyboard-only navigation
 3. Screen reader testing (VoiceOver, NVDA)
 4. Color contrast verification

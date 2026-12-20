@@ -17,10 +17,10 @@ jobs:
           PYTHONPATH=. .native-venv/bin/python tests/mcp_sdk_smoke.py
       - run: |
           mkdir -p dist/native
-          .native-venv/bin/python scripts/build_portable_plugin.py --source native --version 0.3.0 --out dist/native/OpenWorkflows.zip
+          .native-venv/bin/python scripts/build_portable_plugin.py --source native --version 0.4.0 --out dist/native/OpenWorkflows.zip
           for skill in native/skills/*; do
             slug="${skill##*/}"
-            .native-venv/bin/python scripts/build_portable_plugin.py --source native --version 0.3.0 --skill "$slug" --out "dist/native/$slug.zip"
+            .native-venv/bin/python scripts/build_portable_plugin.py --source native --version 0.4.0 --skill "$slug" --out "dist/native/$slug.zip"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
