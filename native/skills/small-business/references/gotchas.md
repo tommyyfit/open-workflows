@@ -18,15 +18,9 @@ Some setups include internal billing accounts or test records in AR. Before draf
 
 ---
 
-**Multiple overdue invoices from the same customer — send one email only.**
+**Multiple overdue invoices from the same customer — prepare one draft only.**
 
 Never draft two separate reminders to the same customer in one batch. Consolidate all overdue invoices into one email with a total amount and a list of invoice numbers. Two emails to the same person in one batch looks disorganized and may trigger a spam filter.
-
----
-
-**PayPal reminder send fails for customers without a PayPal account.**
-
-PayPal reminders only work if the customer has an active PayPal account. If PayPal returns a send error, fall back to queuing a mail draft and report the fallback: "PayPal send failed for [customer] — queued as [mail app] draft instead." Do not silently drop the reminder.
 
 ---
 
@@ -63,12 +57,6 @@ A voided invoice keeps `payment_status: UNPAID`, so a list filtered on payment s
 **Airwallex account name may not match the business name.**
 
 `get_account_details` can return a legal name that does not match the owner's business while the account nickname does. Confirm the account by the nickname or identifiers before treating it as the wrong account; do not stop the run on the legal name alone.
-
----
-
-**Airwallex cannot send a reminder.**
-
-There is no send-reminder or notify tool on an invoice; Airwallex's own billing skill says the same ("no API to email invoices directly"). Every Airwallex-sourced reminder goes out through the owner's mail connector, or comes back as copy, with the invoice's `hosted_url` as the pay link. `hosted_url` only exists when `collection_method` is `CHARGE_ON_CHECKOUT`; an `OUT_OF_BAND` invoice may have only `pdf_url` — link that and tell the owner the customer will pay by bank transfer. `create_payment_link` does take a `shopper_email` that emails the link from Airwallex — do not use it here; the reminder is the owner's message, in the owner's voice, from the owner's mailbox.
 
 ---
 

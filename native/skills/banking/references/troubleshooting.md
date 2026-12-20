@@ -4,7 +4,7 @@ Adapted from https://github.com/anthropics/financial-services/blob/18162e3e891fc
 
 # DCF Model Troubleshooting Guide
 
-**When to read this file:** If recalc.py shows errors OR valuation results seem unreasonable OR case selector not working properly.
+**When to read this file:** If an actually available workbook engine reports errors OR valuation results seem unreasonable OR case selector not working properly.
 
 ## Model Returns Error Values
 

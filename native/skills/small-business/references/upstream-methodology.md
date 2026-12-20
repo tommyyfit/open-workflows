@@ -22,24 +22,18 @@ Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://g
 
    If Airwallex is connected, its side of the check is the invoice itself: an Airwallex invoice whose `payment_status` is `PAID` while the ledger still shows the balance open is "possibly paid — verify" too. No date window and no rate-limit retry are needed; it is one list call.
 
-3. **Score each customer.** Read [reference/tone-matching.md](reference/tone-matching.md) for scoring logic. Result: `good-payer`, `occasionally-late`, or `repeat-late`.
+3. **Score each customer.** Read [tone-matching.md](tone-matching.md) for scoring logic. Result: `good-payer`, `occasionally-late`, or `repeat-late`.
 
-4. **Draft reminder emails.** One email per customer — consolidate multiple overdue invoices into one email. Match tone to score. See [reference/examples/gentle-reminder.md](reference/examples/gentle-reminder.md) and [reference/examples/firm-reminder.md](reference/examples/firm-reminder.md).
+4. **Draft reminder emails.** One email per customer — consolidate multiple overdue invoices into one email. Match tone to score. 
 
 5. **Present drafts to owner.** Show a summary table first:
 
-   | Customer | Amount Due | Days Late | Tone | Send via |
+   | Customer | Amount Due | Days Late | Tone | Verified prior channel |
    |---|---|---|---|---|
 
-   Then show each draft email in full. Wait for owner to say "send these" or approve individually.
+   Then show each draft email in full. Present for review. Do not send from this Skill.
 
-6. **Send or queue — only after approval.**
-   - PayPal invoices: send the reminder via PayPal.
-   - Non-PayPal invoices: queue as a draft in the owner's configured mail app.
-   - Airwallex invoices: Airwallex has no send-reminder tool, so these go out as mail drafts too — with the invoice's `hosted_url` as the pay link in the body. `hosted_url` exists only when the invoice's `collection_method` is `CHARGE_ON_CHECKOUT`; a bank-transfer (`OUT_OF_BAND`) invoice may have none, so link its `pdf_url` instead and say so. For a ledger-only invoice, offer to mint a pay link with `create_payment_link` (title, `amount`, `currency`, `reference` and `metadata` carrying the ledger invoice number; never `shopper_email` — the reminder is the owner's draft, not an Airwallex email). Minting a link is part of the batch approval, not a separate send.
-   - Never send without explicit approval.
-
-7. **Report what happened.** List what was sent, what was queued as draft, and what was flagged (possibly paid, excluded).
+6. **Return a review-ready draft in chat only.** Do not send, queue drafts, create payment links, or operate other apps on the user’s behalf.
 
 ## Approval gates
 

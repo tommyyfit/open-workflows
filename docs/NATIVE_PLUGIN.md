@@ -1,0 +1,46 @@
+# Native OpenWorkflows setup
+
+## Skills package
+
+The root manifest inside the package uses [OpenAI's portable Plugin format](https://developers.openai.com/plugins/build/plugins).
+The 15 directories under native/skills each follow the [OpenAI Skill layout](https://developers.openai.com/plugins/build/skills).
+The active host wrappers use excerpts from the original pinned methodology when needed,
+with permission boundaries and no production defaults. Connector and Claude-specific
+operational instructions are not activated as host policy.
+
+Build with a clean environment:
+    
+    python3 -m pip install -r requirements-packaging.txt
+    mkdir -p dist/native
+    python3 scripts/build_portable_plugin.py --source native --version 0.3.0 --out dist/native/OpenWorkflows.zip
+    python3 scripts/build_portable_plugin.py --source native --version 0.3.0 --skill sales --out dist/native/OpenWorkflows-Sales.zip
+
+On an eligible account with access to the private Plugin Creator or an applicable
+import surface, use the platform's supported private import mechanism. Verify that
+the plugin appears on that device and then select the module or describe its task.
+Do not assume the default Skills interface is included in Plus. The owner account's
+personal plugin inventory was observable in this environment; this build has not
+been installed, and native Dot routing is not verified. See [Plugins availability](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+and [Skills availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+No public directory publication, release, or remote endpoint is part of this checkpoint.
+
+## Local MCP companion
+
+    python3 -m pip install -r requirements-mcp.txt
+    python3 -m openworkflows.mcp_server
+    python3 tests/mcp_sdk_smoke.py
+
+Register that executable command in a trusted **local stdio-capable** MCP host.
+Use reconcile_transactions, model_dcf, and summarize_table.
+The SDK uses typed bounded input schemas and structured results; no arbitrary
+paths, process execution, data retention, connector credentials or write tools.
+Only supply authorized data to the local host. The server is not available over
+the network. A future remote connection requires separate approved deployment,
+authentication and host eligibility. See
+[ChatGPT custom MCP requirements](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt);
+a local stdio process does not satisfy those requirements.
+
+Office continues to use the verified local [inspection and copy CLI](OFFICE_USAGE.md).
+It does not promise Excel recalculation or full document fidelity. For real data
+or app access, first verify [the connector map](native-connector-map.md) and
+the host's actual permissions. Nothing connects automatically.

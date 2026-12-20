@@ -12,32 +12,26 @@ Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://g
 | **Read** a model (formulas *and* values) | two `load_workbook` passes — see gotchas |
 
 
-> Script paths below are relative to this skill's directory.
+Only use host-provided tools that are verified and authorized. No upstream scripts are bundled.
 
 ## Requirements for every output
 
 - **Professional font** (Arial, Times New Roman) throughout, unless the user says otherwise.
-- **Zero formula errors.** Never ship while `recalc.py` reports `errors_found`; the one exception is under `not_computed` below. If you think an error predates you, prove it: load the *original* with `data_only=True` and look at that cell. An error you introduced looks exactly like one you inherited.
+- **Formula correctness.** Only report recalculation if a verified engine actually ran. Inspect output independently and distinguish missing caches from errors.
 - **Use formulas, never hardcoded results.** Write `sheet['B10'] = '=SUM(B2:B9)'`, not the Python-computed total. The sheet must recalculate when its inputs change.
 - **Follow the user's spec literally.** Exact tab names, exact column headers, and the formula they spelled out. A redesign that computes something else fails, however elegant.
 - **Document every assumption and hardcoded number** where the reader will see it — a cell comment, or an adjacent cell at a table's end. Cite a real source when one exists (`Source: Company 10-K, FY2024, Page 45, Revenue Note, [SEC EDGAR URL]`); when the number came from the user, say so plainly.
-- **A workbook *you create* for someone to fill in** needs a short legend naming which cells to edit, and one example row of realistic values showing the expected format. Never add such a row to a file you were asked to edit.
+- **A workbook you create** needs a legend for editable fields. Do not default to fictional values.
 - **Editing an existing file: match its conventions exactly.** They override every guideline here. Find its designated input cells first — a distinct font color, fill, or shading marks them — write only there, and leave every existing formula untouched.
 
-## Recalculate (mandatory whenever the file contains formulas)
+## Formula caches and verified recalculation
 
 openpyxl writes formulas as strings with **no cached values**. Until you recalculate, every
 formula cell reads back as `None` to anything reading cached values — `pandas`,
 `load_workbook(data_only=True)`, and most previewers.
 
 
-LibreOffice computes the formulas **on a copy**, only their values go into your file, and you get JSON:
-`status` (`success` | `errors_found`), `total_formulas`, `total_errors`, and an
-`error_summary` naming up to 100 cells per error type (`locations_truncated` says how many it
-withheld — trust `total_errors`, not the length of the list). Fix what it names and run it
-again. **JSON with an `error` key instead of a `status` means nothing was recalculated**, and
-only that case exits non-zero — `errors_found` exits 0, so never treat a clean exit as a clean
-workbook.
+If a verified engine is available, recalculate a disposable copy and note unsupported functions and external links. Otherwise return it as not recalculated and preserve the original.
 
 **A green recalc proves your formulas *evaluate*, not that they are *right*.** An off-by-one
 range or a reference to the wrong row yields a clean, error-free file with wrong numbers.
@@ -65,7 +59,7 @@ until Excel opens the file.
 
 - **Reading a model takes two loads.** `data_only=True` yields cached values with the formulas gone; the default yields formula strings with no values. One pass cannot give you both.
 - **`data_only=True` is destructive if you save.** That workbook has no formulas left, so saving replaces every one with a literal — permanently.
-- **`data_only=True` on a file openpyxl just wrote returns `None` everywhere** — run `recalc.py` first. (A formula whose result is `""` also reads back as `None`.)
+- **`data_only=True` on a file openpyxl just wrote returns `None` everywhere** — verify with an available calculation engine, or mark content as not calculated. (A formula whose result is `""` also reads back as `None`.)
 - **Merged cells: write the top-left anchor only.** Every other cell in the range is a `MergedCell` whose `.value` is read-only.
 - **`.xlsm` loses its macros unless you pass `keep_vba=True`** to `load_workbook`.
 - **A sheet name containing a space must be quoted** in a cross-sheet reference: `='Assumptions Inputs'!$B$5`. Unquoted, it evaluates to `#VALUE!`.
