@@ -9,6 +9,7 @@ prefill customer records, financial assumptions or prices. The earlier Markdown 
 JSON tools remain a compatibility layer for existing users and are not part of
 the native plugin archive.
 
+- **[ChatGPT Dots Markdown handbook](adapters/chatgpt/OpenWorkflows-Dots.md):** read it directly on GitHub or attach it to a Dot chat. No installation or API key is needed.
 - **[Native plugin candidate](docs/NATIVE_PLUGIN.md):** build the portable bundle or
   one Skill at a time; an archive is not an installation.
 - **[Local MCP companion](docs/NATIVE_PLUGIN.md#local-mcp-companion):** read-only
