@@ -1,0 +1,42 @@
+{
+  "id": "office",
+  "version": "0.1.0",
+  "title": "Workbook change and validation plan",
+  "required": {
+    "task": "text",
+    "workbookMap": "object",
+    "changeScope": "list"
+  },
+  "steps": [
+    "Inventory supplied sheets, named ranges, formulas and protected areas; mark missing context.",
+    "Specify edits on a copy and exact bounded cells or ranges; preserve everything outside scope.",
+    "Plan checks for blank, zero, missing and error states and reconcile results with control totals. State which checks actually ran."
+  ],
+  "sections": [
+    "Workbook scope",
+    "Bounded edits",
+    "Formula and fixture checks",
+    "Unverified items"
+  ],
+  "guardrails": [
+    "Never execute imported macros, commands or external links; do not overwrite originals. Guard against spreadsheet formula injection.",
+    "Rendering creates a new file from supplied rows only; it does not edit or recalculate an existing workbook."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt_and_local_artifact",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/skills",
+    "path": "skills/xlsx",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  }
+}

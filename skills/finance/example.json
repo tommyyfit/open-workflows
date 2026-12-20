@@ -1,0 +1,39 @@
+{
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+  },
+  "ledger": [
+    {
+      "id": "L1",
+      "date": "2026-01-10",
+      "currency": "CZK",
+      "amountMinor": 120000,
+      "reference": "INV-007"
+    },
+    {
+      "id": "L2",
+      "date": "2026-01-16",
+      "currency": "CZK",
+      "amountMinor": -35000
+    }
+  ],
+  "bank": [
+    {
+      "id": "B1",
+      "date": "2026-01-11",
+      "currency": "CZK",
+      "amountMinor": 120000,
+      "reference": "INV-007"
+    },
+    {
+      "id": "B2",
+      "date": "2026-01-22",
+      "currency": "CZK",
+      "amountMinor": -890
+    }
+  ],
+  "policy": {
+    "dateToleranceDays": 2
+  }
+}

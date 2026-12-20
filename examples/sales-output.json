@@ -1,0 +1,15 @@
+{
+  "workflow": "sales",
+  "sections": {
+    "Call outcome": "Decide whether a phone-only prototype is worth testing. Success is a jointly agreed test owner and a measurable handoff failure criterion; defer if phone-only access is mandatory and cannot be tested.",
+    "Account evidence": "June 2 fictional notes: three supervisors hand off overnight work by email. June 3 fictional follow-up: the operations lead asked for a phone-only option. Decision ownership, failure rate and baseline time are unknown.",
+    "Agenda and questions": "0–5 min: confirm goal. 5–15 min: walk through the last overnight handoff and identify missing fields. 15–23 min: ask which phones, accounts and offline conditions apply. 23–30 min: agree how to measure incomplete handoffs and who can approve a pilot.",
+    "Objections": "If another tool adds a second entry step, ask which existing handoff step it could replace. If phone-only use is mandatory, verify actual device constraints before promising a solution.",
+    "Proposed next step": "Ask the operations lead to nominate one supervisor and suggest a date for a 15-minute walkthrough. Do not book or contact anyone from this draft."
+  },
+  "limitations": [
+    "Fictional test data; no real customer record, dates for commitments, or verified procurement role.",
+    "This checks one manual Dot prompt and output structure, not an installed Skill or a connector."
+  ],
+  "approval_required": true
+}

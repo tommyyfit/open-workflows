@@ -1,0 +1,42 @@
+{
+  "id": "legal",
+  "version": "0.2.0",
+  "title": "Evidence-linked contract review",
+  "required": {
+    "jurisdiction": "text",
+    "contract": "text",
+    "reviewContext": "object"
+  },
+  "steps": [
+    "Confirm version, role, jurisdiction and commercial goals. Flag missing exhibits and conflicts.",
+    "Anchor obligations, dates and proposed edits to named clauses. Rank commercial impact separately from legal uncertainty.",
+    "Check affected definitions and cross-references; identify the questions qualified counsel needs to resolve.",
+    "Point each issue back to a named clause or excerpt. Withhold an enforceability conclusion when governing law, exhibits or complete terms are missing."
+  ],
+  "sections": [
+    "Scope",
+    "Clause findings",
+    "Proposed changes",
+    "Open items for counsel"
+  ],
+  "guardrails": [
+    "Do not assert enforceability, change contracts or send redlines. Protect confidential data."
+  ],
+  "risk": "review_required",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "legal/skills/review-contract",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

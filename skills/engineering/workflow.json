@@ -1,0 +1,42 @@
+{
+  "id": "engineering",
+  "version": "0.2.0",
+  "title": "Defensive service incident review",
+  "required": {
+    "incident": "text",
+    "observations": "list",
+    "serviceContext": "object"
+  },
+  "steps": [
+    "Normalize timestamps and build an evidence-linked timeline of impact, telemetry and gaps.",
+    "Separate hypotheses and suggest read-only authorized telemetry checks to distinguish them.",
+    "Draft a stabilization decision and recovery checklist for a human operator; identify rollback owner and blameless follow-ups.",
+    "Keep original timestamps until time zones can be reconciled; distinguish temporal order from causation and require a measurable recovery condition."
+  ],
+  "sections": [
+    "Incident summary",
+    "Evidence timeline",
+    "Hypotheses and safe checks",
+    "Recovery verification"
+  ],
+  "guardrails": [
+    "Never perform production remediation, offensive testing or exploit reproduction; exclude secrets and sensitive logs."
+  ],
+  "risk": "review_required",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "engineering/skills/incident-response",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

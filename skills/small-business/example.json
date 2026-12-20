@@ -1,0 +1,15 @@
+{
+  "invoice": {
+    "reference": "INV-FIC-038",
+    "customerName": "Meadow Type Studio",
+    "currency": "CZK",
+    "amountOutstanding": 14500,
+    "dueDate": "2026-06-05",
+    "paymentStatus": "outstanding",
+    "disputed": false
+  },
+  "asOfDate": "2026-06-12",
+  "history": [
+    "Fictional reconciled June 11 ledger: no matching payment."
+  ]
+}

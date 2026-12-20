@@ -1,0 +1,12 @@
+{
+  "workflow": "banking",
+  "sections": {
+    "Assumptions": "CZK millions; valuation at 2025-12-31, WACC 10%, perpetual growth 2%, and normalized terminal cash flow. Debt not supplied.",
+    "Cash-flow forecast": "2026 FCFF = 20 − 4 + 4 − 5 − 1 = 14; 2027 FCFF = 22 − 4.4 + 4.5 − 5.5 − 1.2 = 15.4.",
+    "Terminal and equity bridge": "Year-two terminal value 196.35; discount cash flows and terminal separately to obtain EV approximately 187.73. Do not compute equity until debt is supplied.",
+    "Sensitivity": "Reject WACC 2% and growth 2%; the denominator must be positive.",
+    "Limitations": "Illustrative year-end model, not an investment recommendation."
+  },
+  "limitations": ["Debt is missing; equity value is unknown."],
+  "approval_required": true
+}

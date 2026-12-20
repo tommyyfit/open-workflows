@@ -1,0 +1,43 @@
+{
+  "id": "sales",
+  "version": "0.2.0",
+  "title": "Evidence-led call preparation",
+  "required": {
+    "account": "object",
+    "callGoal": "text",
+    "evidence": "list"
+  },
+  "steps": [
+    "Separate dated facts, hypotheses and gaps; flag conflicting evidence.",
+    "Set one observable outcome and disqualifying condition. Build a timeboxed discovery agenda and tie questions to evidence gaps.",
+    "Prepare factual responses to likely objections and suggest an owner, date and next action for joint confirmation.",
+    "If a pilot depends on conflicting buyer evidence, turn the conflict into a discovery question and identify the specific evidence needed before a commitment."
+  ],
+  "sections": [
+    "Call outcome",
+    "Account evidence",
+    "Agenda and questions",
+    "Objections",
+    "Proposed next step"
+  ],
+  "guardrails": [
+    "Do not invent buyer details or make commitments. Never contact anyone or update CRM."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "sales/skills/call-prep",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

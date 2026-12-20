@@ -1,0 +1,42 @@
+{
+  "id": "small-business",
+  "version": "0.2.0",
+  "title": "Invoice follow-up drafting",
+  "required": {
+    "invoice": "object",
+    "asOfDate": "text",
+    "history": "list"
+  },
+  "steps": [
+    "Validate reference, currency, due date, outstanding balance and dispute or payment status.",
+    "Classify as not due, overdue, paid, disputed or unclear. Suppress collection drafts for paid, disputed or unclear records.",
+    "For confirmed overdue only, produce neutral and firmer drafts and pre-send checks; verify current balance and recipient manually.",
+    "If a payment match is uncertain or the invoice is disputed, withhold dunning drafts until reconciliation; never infer that a matching amount proves payment."
+  ],
+  "sections": [
+    "Invoice evidence",
+    "Recommended next step",
+    "Drafts for review",
+    "Pre-send checks"
+  ],
+  "guardrails": [
+    "Do not send, initiate payment or invent bank details, penalties or legal threats."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "small-business/skills/invoice-chase",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

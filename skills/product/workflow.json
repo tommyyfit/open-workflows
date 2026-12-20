@@ -1,0 +1,42 @@
+{
+  "id": "product",
+  "version": "0.2.0",
+  "title": "Testable product specification",
+  "required": {
+    "problem": "text",
+    "evidence": "list",
+    "constraints": "list"
+  },
+  "steps": [
+    "Identify target users and distinguish observed problems from assumptions.",
+    "Set a measurable criterion and non-goals; compare the smallest useful option with no change.",
+    "Write observable acceptance cases, including empty, error, permission and accessibility states when applicable. Assign unresolved decisions.",
+    "Compare the proposal to no change and specify testable acceptance cases for missing data, permission denial, data conflict and narrow-screen access where relevant."
+  ],
+  "sections": [
+    "Problem and evidence",
+    "Goals and scope",
+    "Acceptance criteria",
+    "Open decisions"
+  ],
+  "guardrails": [
+    "Do not fabricate user interviews, demand, baselines or launch approval."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "product-management/skills/write-spec",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "problem": "Volunteer coordinators enter intake details twice.",
+  "evidence": [
+    "Three fictional shift logs report duplicate entry."
+  ],
+  "constraints": [
+    "Retain permissions",
+    "Works at 390 px"
+  ]
+}

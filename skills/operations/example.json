@@ -1,0 +1,11 @@
+{
+  "observations": [
+    "Warehouse lead counts returns at closing.",
+    "Damaged goods need separate review."
+  ],
+  "processGoal": "Reconcile daily returns",
+  "roles": [
+    "Warehouse lead",
+    "Returns reviewer"
+  ]
+}

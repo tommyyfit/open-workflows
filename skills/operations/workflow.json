@@ -1,0 +1,42 @@
+{
+  "id": "operations",
+  "version": "0.2.0",
+  "title": "Operational runbook builder",
+  "required": {
+    "observations": "list",
+    "processGoal": "text",
+    "roles": "list"
+  },
+  "steps": [
+    "Separate observed steps, exceptions and contradictions. Map each step to an owner, input and success criterion.",
+    "Describe normal flow, stop conditions, escalation and recovery.",
+    "Provide a trial and review checklist; label unverified instructions and assumptions.",
+    "Provide a small dry-run with a concrete stop condition and named person or role to resolve exceptions. Keep unresolved records visible."
+  ],
+  "sections": [
+    "Scope and prerequisites",
+    "Procedure",
+    "Exceptions and escalation",
+    "Review checklist"
+  ],
+  "guardrails": [
+    "Do not run the procedure or turn a guess into policy; use role labels."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "operations/skills/process-doc",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

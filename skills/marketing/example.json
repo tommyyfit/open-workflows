@@ -1,0 +1,15 @@
+{
+  "offer": {
+    "name": "ClearBench",
+    "value": "Reserve shared workshop stations"
+  },
+  "audience": "Small fabrication shop managers",
+  "constraints": {
+    "budgetAmount": 1200,
+    "currency": "EUR",
+    "windowDays": 14
+  },
+  "signals": [
+    "Fictional survey: six of nine managers reported scheduling collisions; no activation baseline."
+  ]
+}

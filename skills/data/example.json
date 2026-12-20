@@ -1,0 +1,34 @@
+{
+  "decision": "Which help queue needs additional coverage next week?",
+  "dataset": {
+    "grain": "queue/day",
+    "updatedAt": "2026-06-08",
+    "columns": [
+      "queue",
+      "date",
+      "opened",
+      "resolved",
+      "captureComplete"
+    ],
+    "rows": [
+      [
+        "2026-06-08",
+        "Help",
+        11,
+        8,
+        true
+      ],
+      [
+        "2026-06-08",
+        "Returns",
+        null,
+        3,
+        false
+      ]
+    ]
+  },
+  "metrics": [
+    "Open minus resolved per queue",
+    "Weekly capture completeness"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "model": {
+    "currency": "CZK",
+    "unit": "millions",
+    "valuationDate": "2025-12-31",
+    "wacc": 0.1,
+    "growth": 0.02,
+    "cash": 12,
+    "debt": 25,
+    "otherClaims": 0,
+    "terminalNormalized": true
+  },
+  "forecasts": [
+    {
+      "year": 2026,
+      "ebit": 20,
+      "taxRate": 0.2,
+      "da": 4,
+      "capex": 5,
+      "nwcChange": 1
+    },
+    {
+      "year": 2027,
+      "ebit": 22,
+      "taxRate": 0.2,
+      "da": 4.5,
+      "capex": 5.5,
+      "nwcChange": 1.2
+    }
+  ],
+  "scenarios": [
+    {
+      "wacc": 0.09,
+      "growth": 0.02
+    },
+    {
+      "wacc": 0.11,
+      "growth": 0.02
+    }
+  ]
+}
