@@ -36,7 +36,7 @@ def reconcile(payload):
     def prepare(key):
         ids, valid, outside = set(), [], []
         rows = payload[key]
-        if len(rows) > 1000:
+        if type(rows) is not list or len(rows) > 1000:
             raise ValueError("limit is 1000 rows per input source")
         for row in rows:
             if type(row) is not dict:
@@ -64,13 +64,17 @@ def reconcile(payload):
     matches, used_l, used_b = [], set(), set()
     ref_l, ref_b = Counter(row[4] for row in ledger), Counter(row[4] for row in bank)
 
+    bank_by_amount = defaultdict(list)
+    for row in bank:
+        bank_by_amount[row[1:3]].append(row)
+
     def candidates(ref_pass):
         forward, reverse = defaultdict(list), defaultdict(list)
         for lid, lc, la, ld, lr in ledger:
             if lid in used_l or (not ref_pass and lr and lr in ref_b):
                 continue
-            for bid, bc, ba, bd, br in bank:
-                if bid in used_b or (not ref_pass and br and br in ref_l) or (lc, la) != (bc, ba) or abs((ld-bd).days) > tolerance:
+            for bid, _, _, bd, br in bank_by_amount[(lc, la)]:
+                if bid in used_b or (not ref_pass and br and br in ref_l) or abs((ld-bd).days) > tolerance:
                     continue
                 if ref_pass and not (lr and lr == br and ref_l[lr] == ref_b[br] == 1):
                     continue
@@ -93,8 +97,8 @@ def reconcile(payload):
     ambiguous = {}
     for lid, lc, la, ld, lr in ledger:
         if lid not in used_l:
-            options = [bid for bid, bc, ba, bd, br in bank if bid not in used_b
-                       and (lc, la) == (bc, ba) and abs((ld-bd).days) <= tolerance
+            options = [bid for bid, _, _, bd, br in bank_by_amount[(lc, la)] if bid not in used_b
+                       and abs((ld-bd).days) <= tolerance
                        and (not lr or not br or lr == br)]
             if options:
                 ambiguous[lid] = options
@@ -116,14 +120,17 @@ def reconcile(payload):
 
 def dcf(payload):
     model, forecasts, scenarios = (payload[field] for field in ("model", "forecasts", "scenarios"))
-    if not re.fullmatch("[A-Z]{3}", str(model.get("currency", ""))) or not str(model.get("unit", "")).strip():
+    if type(model) is not dict or type(forecasts) is not list or type(scenarios) is not list:
+        raise ValueError("model must be an object; forecasts and scenarios must be lists")
+    if (type(model.get("currency")) is not str or not re.fullmatch("[A-Z]{3}", model["currency"])
+            or type(model.get("unit")) is not str or not model["unit"].strip()):
         raise ValueError("supply currency and unit")
     valued = iso(model.get("valuationDate"))
     if (valued.month, valued.day) != (12, 31) or not 1 <= len(forecasts) <= 30 or len(scenarios) > 100:
         raise ValueError("annual year-end model requires 1–30 forecasts and at most 100 scenarios")
     flows = []
     for i, row in enumerate(forecasts, 1):
-        if type(row) is not dict or row.get("year") != valued.year + i:
+        if type(row) is not dict or type(row.get("year")) is not int or row["year"] != valued.year + i:
             raise ValueError("forecast years must be contiguous after valuation date")
         ebit = number(row, "ebit")
         if "cashTaxes" in row:
@@ -143,11 +150,17 @@ def dcf(payload):
     def valuation(wacc, growth):
         if not -1 < growth < wacc:
             raise ValueError("require WACC > growth > −100%")
-        present = [v / ((1 + wacc)**i) for i, v in enumerate(flows, 1)]
+        try:
+            factors = [(1 + wacc)**i for i in range(1, len(flows) + 1)]
+        except OverflowError as error:
+            raise ValueError("discount factors outside supported numeric range") from error
+        if any(factor == 0 or not math.isfinite(factor) for factor in factors):
+            raise ValueError("discount factors outside supported numeric range")
+        present = [v / factor for v, factor in zip(flows, factors)]
         terminal = None
         if flows[-1] > 0 and model.get("terminalNormalized") is True:
             terminal = flows[-1] * (1 + growth) / (wacc - growth)
-        ev = None if terminal is None else sum(present) + terminal / (1 + wacc)**len(flows)
+        ev = None if terminal is None else sum(present) + terminal / factors[-1]
         equity = None
         if ev is not None and all(model.get(k) is not None for k in ("cash", "debt", "otherClaims")):
             cash, debt, claims = (number(model, k) for k in ("cash", "debt", "otherClaims"))

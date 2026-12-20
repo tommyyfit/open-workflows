@@ -1,6 +1,6 @@
 {
   "id": "hr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Employment offer and approval checklist",
   "required": {
     "jurisdiction": "text",
@@ -11,7 +11,8 @@
   "steps": [
     "Verify approved role, work location, start date, manager and employment type.",
     "Separate guaranteed gross pay, contingencies, benefits and equity; label unapproved items.",
-    "Compare the draft to supplied terms and route jurisdiction-specific issues to qualified HR or counsel."
+    "Compare the draft to supplied terms and route jurisdiction-specific issues to qualified HR or counsel.",
+    "Separate approved gross pay, provisional terms, benefits, and prerequisites. Unapproved compensation is a hold for human review, never a candidate-facing promise."
   ],
   "sections": [
     "Offer draft",

@@ -1,6 +1,6 @@
 {
   "id": "product",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Testable product specification",
   "required": {
     "problem": "text",
@@ -10,7 +10,8 @@
   "steps": [
     "Identify target users and distinguish observed problems from assumptions.",
     "Set a measurable criterion and non-goals; compare the smallest useful option with no change.",
-    "Write observable acceptance cases, including empty, error, permission and accessibility states when applicable. Assign unresolved decisions."
+    "Write observable acceptance cases, including empty, error, permission and accessibility states when applicable. Assign unresolved decisions.",
+    "Compare the proposal to no change and specify testable acceptance cases for missing data, permission denial, data conflict and narrow-screen access where relevant."
   ],
   "sections": [
     "Problem and evidence",

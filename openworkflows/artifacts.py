@@ -3,6 +3,8 @@
 from html import escape
 from io import BytesIO
 import math
+
+from .data_summary import summary, time_series
 import re
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -44,11 +46,13 @@ def dashboard(payload):
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>OpenWorkflows data snapshot</title>
-<style>body{{font:1rem/1.5 system-ui;margin:2rem auto;max-width:70rem;padding:0 1rem;color:#17233a}}h1{{line-height:1.15}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:.6rem;border-bottom:1px solid #c0cede;overflow-wrap:anywhere}}th{{background:#ecf4ff}}.wrap{{overflow:auto}}.missing{{color:#5a6270}}.note{{color:#454b55}}</style>
-<main><p>OPENWORKFLOWS / DATA SNAPSHOT</p><h1>{escape(payload["decision"])}</h1>
+<title>OpenWorkflows analytical dashboard</title>
+<style>body{{font:1rem/1.5 system-ui;margin:2rem auto;max-width:70rem;padding:0 1rem;color:#17233a}}h1{{line-height:1.15}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:.6rem;border-bottom:1px solid #c0cede;overflow-wrap:anywhere}}th{{background:#ecf4ff}}.wrap{{overflow:auto}}.missing{{color:#5a6270}}.note{{color:#454b55}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem}}.card{{background:#ecf4ff;padding:1rem;border-radius:.6rem}}dd{{margin:0;font-size:1.55rem;font-weight:700}}.bars{{list-style:none;padding:0}}.bars li{{display:grid;grid-template-columns:minmax(5rem,1fr) 2fr auto;align-items:center;gap:.6rem;padding:.25rem}}.bars svg{{width:100%;height:.65rem}}</style>
+<main><p>OPENWORKFLOWS / DATA DASHBOARD</p><h1>{escape(payload["decision"])}</h1>
 <p class="note">{len(rows)} supplied rows · missing cells are not zero · data freshness is not inferred.</p>
 <h2>Metrics to verify</h2><ul>{metrics or "<li>No text metric definition supplied.</li>"}</ul>
+{summary(columns, rows)}
+{time_series(table, columns, rows)}
 <h2>Supplied records</h2>
 {('<div class="wrap"><table><caption>Unaggregated input rows</caption><thead><tr>' + headers + '</tr></thead><tbody>' + records + '</tbody></table></div>') if rows else '<p>No rows supplied.</p>'}
 </main></html>

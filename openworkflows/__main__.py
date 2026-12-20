@@ -127,12 +127,29 @@ def main(argv=None):
         action.add_argument("file", type=Path)
         if command == "render":
             action.add_argument("output", type=Path)
+    inspect_xlsx = sub.add_parser("office-inspect")
+    inspect_xlsx.add_argument("source", type=Path)
+    inspect_xlsx.add_argument("--sheet")
+    inspect_xlsx.add_argument("--range", dest="bounds")
+    edit_xlsx = sub.add_parser("office-edit-copy")
+    edit_xlsx.add_argument("source", type=Path)
+    edit_xlsx.add_argument("changes", type=Path)
+    edit_xlsx.add_argument("output", type=Path)
     args = cli.parse_args(argv)
     try:
         if args.command == "list":
             for spec in sorted(SKILLS.glob("*/workflow.json")):
                 row = load_workflow(spec.parent.name)
                 print(f"{row['id']}\t{row['execution']}\t{row['title']}")
+            return 0
+        if args.command == "office-inspect":
+            from .workbook import inspect_file
+            print(json.dumps(inspect_file(args.source, args.sheet, args.bounds), ensure_ascii=False, allow_nan=False, indent=2))
+            return 0
+        if args.command == "office-edit-copy":
+            from .workbook import edit_copy
+            count = edit_copy(args.source, args.output, read_json(args.changes))
+            print(f"Wrote {count} literal edits to {args.output}; formulas not recalculated.")
             return 0
         definition = load_workflow(args.workflow)
         payload = read_json(args.file)

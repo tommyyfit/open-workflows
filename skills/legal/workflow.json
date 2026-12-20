@@ -1,6 +1,6 @@
 {
   "id": "legal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Evidence-linked contract review",
   "required": {
     "jurisdiction": "text",
@@ -10,7 +10,8 @@
   "steps": [
     "Confirm version, role, jurisdiction and commercial goals. Flag missing exhibits and conflicts.",
     "Anchor obligations, dates and proposed edits to named clauses. Rank commercial impact separately from legal uncertainty.",
-    "Check affected definitions and cross-references; identify the questions qualified counsel needs to resolve."
+    "Check affected definitions and cross-references; identify the questions qualified counsel needs to resolve.",
+    "Point each issue back to a named clause or excerpt. Withhold an enforceability conclusion when governing law, exhibits or complete terms are missing."
   ],
   "sections": [
     "Scope",

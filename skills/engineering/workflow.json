@@ -1,6 +1,6 @@
 {
   "id": "engineering",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Defensive service incident review",
   "required": {
     "incident": "text",
@@ -10,7 +10,8 @@
   "steps": [
     "Normalize timestamps and build an evidence-linked timeline of impact, telemetry and gaps.",
     "Separate hypotheses and suggest read-only authorized telemetry checks to distinguish them.",
-    "Draft a stabilization decision and recovery checklist for a human operator; identify rollback owner and blameless follow-ups."
+    "Draft a stabilization decision and recovery checklist for a human operator; identify rollback owner and blameless follow-ups.",
+    "Keep original timestamps until time zones can be reconciled; distinguish temporal order from causation and require a measurable recovery condition."
   ],
   "sections": [
     "Incident summary",

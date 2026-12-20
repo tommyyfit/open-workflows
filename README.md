@@ -44,3 +44,8 @@ candidates for eligible accounts; actual installation has not been verified.
 Phase 2 local additions: HTML data coverage cards and numeric summaries, stricter
 DCF input handling, faster reconciliation for distinct amounts, and optional
 bounded .xlsx inspection/copy editing. No recalculation or external actions.
+
+To chart a known time series, set `dataset.series` to an object with distinct
+`dateColumn` and `valueColumn` names. Dates must be unique ISO dates and values
+numeric or null. No implicit date discovery, aggregation, or interpolation.
+See [Office commands](docs/OFFICE_USAGE.md) and [Phase 2 evidence](docs/VERIFICATION.md).

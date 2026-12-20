@@ -1,6 +1,6 @@
 {
   "id": "law",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "IP demand letter for counsel review",
   "required": {
     "jurisdiction": "text",
@@ -11,7 +11,8 @@
   "steps": [
     "Separate ownership or authorization evidence from observed use. Flag gaps in identity, rights, permission and evidence dates.",
     "Return evidence intake rather than a draft if standing or the material is unresolved; treat potential exceptions as counsel questions.",
-    "If supported, draft proportionate voluntary requests for counsel review; provide evidence index and approval checklist."
+    "If supported, draft proportionate voluntary requests for counsel review; provide evidence index and approval checklist.",
+    "Withhold a notice while ownership, target identity, evidence capture or jurisdiction is unconfirmed. Identify which missing evidence blocks review."
   ],
   "sections": [
     "Drafting readiness",

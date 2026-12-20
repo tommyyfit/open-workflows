@@ -1,0 +1,11 @@
+{
+  "workflow": "data",
+  "sections": {
+    "Decision and audience": "Help the fictional support lead choose which queue to investigate; the supplied evidence does not justify ranking queues.",
+    "Data validation": "One row per queue for 2026-12-14. Queue A has four overdue out of 20 open; queue B has 12 open but overdue count is missing.",
+    "Metric dictionary": "Overdue share = observed overdue open tickets divided by observed open tickets, with a known positive denominator and numerator. A: 20%; B: unknown, not 0%.",
+    "Dashboard specification": "Show counts and SLA shares per queue, with an explicit missing marker for B. Request the overdue count and confirm extraction time before staffing decisions."
+  },
+  "limitations": ["One historical day; no freshness, arrival rates or hours-per-ticket evidence."],
+  "approval_required": true
+}

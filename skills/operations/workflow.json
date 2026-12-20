@@ -1,6 +1,6 @@
 {
   "id": "operations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Operational runbook builder",
   "required": {
     "observations": "list",
@@ -10,7 +10,8 @@
   "steps": [
     "Separate observed steps, exceptions and contradictions. Map each step to an owner, input and success criterion.",
     "Describe normal flow, stop conditions, escalation and recovery.",
-    "Provide a trial and review checklist; label unverified instructions and assumptions."
+    "Provide a trial and review checklist; label unverified instructions and assumptions.",
+    "Provide a small dry-run with a concrete stop condition and named person or role to resolve exceptions. Keep unresolved records visible."
   ],
   "sections": [
     "Scope and prerequisites",

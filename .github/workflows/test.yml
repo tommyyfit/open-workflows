@@ -11,3 +11,13 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m venv .office-venv && .office-venv/bin/python -m pip install -r requirements-office.txt
+      - run: .office-venv/bin/python -m unittest discover -s tests -v
+      - run: |
+          python3 scripts/build_chatgpt_packages.py dist/dots
+          python3 scripts/build_agent_skill.py --out dist/native-skills
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openworkflows-chatgpt-phase-2
+          path: dist/
+          if-no-files-found: error

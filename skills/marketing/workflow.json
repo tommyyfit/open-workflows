@@ -1,6 +1,6 @@
 {
   "id": "marketing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Launch campaign decision brief",
   "required": {
     "offer": "object",
@@ -11,7 +11,8 @@
   "steps": [
     "Pick one audience and challenge, and remove claims not supported by evidence.",
     "Select at most two channels. Assign owners, dependencies and deliverables; reconcile planned spend plus reserve to budget.",
-    "Define the primary metric, numerator, denominator and window. Specify a decision threshold and one controlled learning test."
+    "Define the primary metric, numerator, denominator and window. Specify a decision threshold and one controlled learning test.",
+    "Count the conversion numerator and eligible denominator explicitly with a time window; define minimum evidence and what makes the result unmeasurable before launch."
   ],
   "sections": [
     "Audience and proof",

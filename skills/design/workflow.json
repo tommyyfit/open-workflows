@@ -1,6 +1,6 @@
 {
   "id": "design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Accessibility review with evidence",
   "required": {
     "surface": "text",
@@ -10,7 +10,8 @@
   "steps": [
     "Separate what can actually be checked from assumptions and declare scope.",
     "Review keyboard focus, semantics, contrast, zoom/reflow, errors and reduced motion where observed. Record evidence and impact.",
-    "Recommend an actionable remediation and observable retest for every confirmed issue."
+    "Recommend an actionable remediation and observable retest for every confirmed issue.",
+    "Tie every finding to the observed interaction and define an explicit retest. An untested criterion is not a pass, and a screenshot alone cannot establish keyboard behavior."
   ],
   "sections": [
     "Scope and limitations",
