@@ -116,7 +116,7 @@
       "source_file_count": 1,
       "license_status": "apache_2_0_at_pin_observed_no_material_copied",
       "research_status": "primary_skill_reviewed_scoped_tree_inventoried",
-      "implementation_status": "guided_prompt_baseline",
+      "implementation_status": "safe_local_artifact_generator_and_prompt_baseline",
       "chatgpt_status": "paste_adapter_documented_live_model_not_tested",
       "tests_status": "local_contract_and_generation_passed",
       "release_status": "not_ready"
@@ -194,7 +194,7 @@
       "source_file_count": 53,
       "license_status": "skill_apache_2_0_at_pin_nested_schema_clearance_incomplete",
       "research_status": "primary_skill_reviewed_scoped_tree_inventoried",
-      "implementation_status": "guided_prompt_baseline",
+      "implementation_status": "safe_local_artifact_generator_and_prompt_baseline",
       "chatgpt_status": "paste_adapter_documented_live_model_not_tested",
       "tests_status": "local_contract_and_generation_passed",
       "release_status": "not_ready"

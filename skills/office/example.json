@@ -10,7 +10,23 @@
     ],
     "namedRanges": [
       "InventoryLines"
-    ]
+    ],
+    "newTable": {
+      "columns": [
+        "Item",
+        "Count"
+      ],
+      "rows": [
+        [
+          "Fixture A",
+          4
+        ],
+        [
+          "Fixture B",
+          null
+        ]
+      ]
+    }
   },
   "changeScope": [
     "Create Monthly Totals",

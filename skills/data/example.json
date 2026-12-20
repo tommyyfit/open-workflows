@@ -9,6 +9,22 @@
       "opened",
       "resolved",
       "captureComplete"
+    ],
+    "rows": [
+      [
+        "2026-06-08",
+        "Help",
+        11,
+        8,
+        true
+      ],
+      [
+        "2026-06-08",
+        "Returns",
+        null,
+        3,
+        false
+      ]
     ]
   },
   "metrics": [

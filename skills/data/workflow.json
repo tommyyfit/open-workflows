@@ -19,7 +19,8 @@
     "Dashboard specification"
   ],
   "guardrails": [
-    "Avoid causal claims from descriptive views; never treat missing as zero or publish private data."
+    "Avoid causal claims from descriptive views; never treat missing as zero or publish private data.",
+    "The static report contains supplied rows only; it cannot establish data freshness or publish anything."
   ],
   "risk": "standard",
   "required_tools": [],
@@ -31,7 +32,7 @@
     "ChatGPT via paste or attachment",
     "generic text model"
   ],
-  "execution": "prompt",
+  "execution": "prompt_and_local_artifact",
   "license": "Apache-2.0",
   "source": {
     "repository": "anthropics/knowledge-work-plugins",

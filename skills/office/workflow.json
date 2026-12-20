@@ -19,7 +19,8 @@
     "Unverified items"
   ],
   "guardrails": [
-    "Never execute imported macros, commands or external links; do not overwrite originals. Guard against spreadsheet formula injection."
+    "Never execute imported macros, commands or external links; do not overwrite originals. Guard against spreadsheet formula injection.",
+    "Rendering creates a new file from supplied rows only; it does not edit or recalculate an existing workbook."
   ],
   "risk": "standard",
   "required_tools": [],
@@ -31,7 +32,7 @@
     "ChatGPT via paste or attachment",
     "generic text model"
   ],
-  "execution": "prompt",
+  "execution": "prompt_and_local_artifact",
   "license": "Apache-2.0",
   "source": {
     "repository": "anthropics/skills",

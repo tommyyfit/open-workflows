@@ -2,13 +2,15 @@
 
 Run a professional AI workflow without locking your inputs, prompts or output contract to one model. Start with a fictional example, inspect the evidence and keep actions under human control.
 
-**Development baseline, not a release.** Fifteen original workflows are available as guided prompts. Finance and Banking also include local, deterministic computation. There is no automatic Skill installation, account connection or scheduling.
+**Development baseline, not a release.** Fifteen original workflows are available as guided prompts. Finance and Banking also include local, deterministic computation; Data generates a static data snapshot and Office creates a new values-only workbook. There is no automatic Skill installation, account connection or scheduling.
 
 ```sh
 python3 -m openworkflows list
 python3 -m openworkflows prompt sales skills/sales/example.json > sales-prompt.txt
 python3 -m openworkflows analyze finance skills/finance/example.json
 python3 -m openworkflows analyze banking skills/banking/example.json
+python3 -m openworkflows render data skills/data/example.json snapshot.html
+python3 -m openworkflows render office skills/office/example.json sample.xlsx
 python3 -m unittest discover -s tests -v
 ```
 

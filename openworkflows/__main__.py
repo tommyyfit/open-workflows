@@ -8,6 +8,7 @@ import re
 import sys
 
 from .analysis import analyze
+from .artifacts import render_artifact
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
@@ -120,10 +121,12 @@ def main(argv=None):
     cli = argparse.ArgumentParser(description="Inspect portable workflows and prepare auditable inputs.")
     sub = cli.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
-    for command in ("prompt", "validate", "analyze"):
+    for command in ("prompt", "validate", "analyze", "render"):
         action = sub.add_parser(command)
         action.add_argument("workflow")
         action.add_argument("file", type=Path)
+        if command == "render":
+            action.add_argument("output", type=Path)
     args = cli.parse_args(argv)
     try:
         if args.command == "list":
@@ -138,9 +141,17 @@ def main(argv=None):
         elif args.command == "validate":
             validate_output(definition, payload)
             print("Valid structure; factual accuracy and authorization not checked.")
-        else:
+        elif args.command == "analyze":
             validate_input(definition, payload)
             print(json.dumps(analyze(args.workflow, payload), ensure_ascii=False, indent=2, allow_nan=False))
+        else:
+            validate_input(definition, payload)
+            extension, content = render_artifact(args.workflow, payload)
+            if args.output.suffix.lower() != extension:
+                raise ValueError(f"output must end with {extension}")
+            with args.output.open("xb") as stream:
+                stream.write(content)
+            print(f"Wrote {args.output}; no existing files changed.")
         return 0
     except (OSError, ValueError, UnicodeError, RecursionError, OverflowError) as error:
         print(f"openworkflows: {error}", file=sys.stderr)
