@@ -4,7 +4,7 @@ Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://g
 
 # Write Spec
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
+> If you see unfamiliar placeholders or need to check which tools are connected, see CONNECTORS.md in the OpenWorkflows repository connector map.
 
 Write a feature specification or product requirements document (PRD).
 

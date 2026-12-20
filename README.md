@@ -26,3 +26,5 @@ the native plugin archive.
 | Engineering, Small Business, Office | Defensive incident review, invoice draft review and workbook workflows |
 
 [Source provenance](docs/source-provenance.json) · [Licensing decisions](docs/native-source-disposition.json) · [Connector map](docs/native-connector-map.md)
+
+[Beginner quick start](docs/NATIVE_PLUGIN.md#start-without-installing-anything) · [Evaluation](docs/BENCHMARK.md) · [Security and privacy](docs/REVIEW_AND_PRIVACY.md) · [Project brief](docs/OPENAI_PROJECT_BRIEF.md)

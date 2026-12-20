@@ -2,7 +2,7 @@
 
 OpenWorkflows adapts the 15 pinned Anthropic skills listed in `source-provenance.json` (repository docs). Apache-2.0 terms are in LICENSE. Changes: host wrappers, controlled excerpts, omission of embedded tools/commands, bundled schemas, executable upstream code, and unauthenticated service configurations. No endorsement implied.
 
-Original license texts are retained in the repository under `docs/native-licenses/`.
+Original license texts are retained in the repository under `docs/native-licenses/` and in `upstream-licenses/` of the archive.
 
 - sales: https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/sales/skills/call-prep/SKILL.md
 - marketing: https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/marketing/skills/campaign-plan/SKILL.md

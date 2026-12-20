@@ -10,9 +10,10 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - run: python3 -m venv .native-venv && .native-venv/bin/python -m pip install -r requirements-packaging.txt -r requirements-mcp.txt
+      - run: python3 -m venv .native-venv && .native-venv/bin/python -m pip install -r requirements-packaging.txt -r requirements-mcp.txt -r requirements-office.txt
       - run: |
-          .native-venv/bin/python -m unittest discover -s tests -p test_native_package.py -v
+          .native-venv/bin/python -m unittest discover -s tests -v
+          .native-venv/bin/python scripts/benchmark_review.py
           PYTHONPATH=. .native-venv/bin/python tests/mcp_sdk_smoke.py
       - run: |
           mkdir -p dist/native

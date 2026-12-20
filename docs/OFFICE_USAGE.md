@@ -21,3 +21,8 @@ Editing is limited to simple copies and rejects known unsupported features; the
 readback check covers edited cells, not every possible Open XML feature. The output
 filesystem must support creating a hard link within the destination folder for
 atomic no-overwrite publication. If it does not, use a local supported folder.
+
+Do not treat copy editing as sanitization: it can retain pre-existing ordinary
+formula source, although the CLI never executes it. Use a trusted workbook or
+an independent appropriate review before opening the copy in a spreadsheet app.
+Hidden rows and columns (including column groups) cannot be edited.

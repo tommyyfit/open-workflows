@@ -4,7 +4,7 @@ Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://g
 
 # Campaign Plan
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
+> If you see unfamiliar placeholders or need to check which tools are connected, see CONNECTORS.md in the OpenWorkflows repository connector map.
 
 Generate a comprehensive marketing campaign brief with objectives, audience, messaging, channel strategy, content calendar, and success metrics.
 
