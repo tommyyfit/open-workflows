@@ -8,12 +8,11 @@ A cease-and-desist letter asserts a legal right and demands that someone stop do
 
 Two modes:
 
-- `--send` — you are asserting. Draft a C&D calibrated to the posture, gate before delivery.
+- `--send` — you are asserting. Draft a C&D calibrated to the posture, hold for qualified counsel; never deliver.
 - `--receive` — you are defending. Triage the incoming letter, produce an options memo, route to matter creation if warranted.
 
-If the user does not pass a flag, ask once: "Are we sending a cease-and-desist (you're asserting) or triaging one we received (you're defending)?"
+If the user does not pass a flag, ask once: "Is this a counsel-review outbound draft or internal triage of a received notice?"
 
-> **External deliverable (send mode):** the drafted C&D is sent to counterparty. Do NOT include the `PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT` header on the outgoing letter. Internal drafts, pre-send briefs, and triage memos keep the header per plugin config `## Outputs`.
 
 ## Jurisdiction assumption
 
@@ -69,16 +68,7 @@ This changes tone, approver, and whether to draft at all without escalation.
 
 Pick the actual remedies. The demand must be proportionate to the harm — an overbroad demand is evidence of bad faith if the matter is ever litigated.
 
-**Channel-takedown parallel path (marketplace infringement).** If the accused conduct is on a marketplace (Amazon, Etsy, eBay, Alibaba, TikTok Shop, AliExpress, Walmart Marketplace, Shopify-hosted storefronts), flag the platform's brand-protection / IP-infringement reporting path as a faster, cheaper parallel track that does not require a C&D or litigation:
-
-- **Amazon Brand Registry** (trademark and copyright takedown, counterfeit removal)
-- **Etsy IP Infringement reporting** (trademark / copyright / patent forms)
-- **eBay VeRO** (Verified Rights Owner program)
-- **Alibaba IPP** (IP Protection Platform)
-- **TikTok Shop IP Protection**
-- **Shopify DMCA / trademark reporting**
-
-A marketplace takedown often resolves in days; a C&D gives the infringer time to sell through inventory while negotiating. The two paths are not mutually exclusive — recommend filing both when the conduct is marketplace-based, with the C&D covering off-platform conduct (DTC site, wholesale, social, physical retail) that the platform report cannot reach. Note in the pre-send brief whether the parallel-path has been filed, is queued, or is declined (and why).
+If platform reporting is relevant, flag it for independent counsel review. This Skill never files or sends anything.
 
 ### Step 5: Calibrate to posture
 
@@ -88,7 +78,6 @@ Read `## Enforcement posture` → `Default posture:` and apply:
 - **Measured** — firm but professional, standard deadline (14–30 days), consequences noted without theatrics, openness to discussion if they respond
 - **Conservative** — soft letter framing, longer deadline or no hard deadline, "we'd like to discuss" opening, consequence language muted or absent
 
-Also read `When we send a C&D`, `When we send a soft letter first`, and `When we just file`. If the facts suggest this should be a soft letter or a direct filing per the practice profile, flag it before drafting: "Per your enforcement posture, this pattern matches [soft letter / filing]. Do you still want a C&D, or would you prefer [alternative]?"
 
 Matter-level overrides in `matter.md` beat the practice default.
 
@@ -144,7 +133,6 @@ Not a legal opinion — a structured read:
 
 - **Are we actually infringing?** Honest look. What does the record show?
 - **Could we stop easily?** Cost of compliance vs. cost of fight.
-- **Is the sender a troll or a real claimant?** Repeat-plaintiff? Known-willing-to-fight? Recent C&D campaign on comparable use? Check public dockets if time permits.
 - **What's at stake beyond this dispute?** Brand equity, customer relationships, precedent for similar inbound C&Ds.
 
 ### Step 4: Options
@@ -164,7 +152,6 @@ Present 4-5 options with tradeoffs:
 **C — Respond firmly (reject)**
 - When: their claim is weak, overbroad, or factually wrong; we want to close this down without litigating
 - Tradeoff: locks in a position; if the claim is in fact colorable, our response becomes an exhibit
-- Next step: draft a response letter — consider running it through `/ip-legal:cease-desist --send` reframed as a response
 
 **D — Ignore (and preserve)**
 - When: the claim is frivolous, the sender has no apparent capacity to sue, the deadline has no legal consequence
@@ -189,7 +176,6 @@ Recommend one with two sentences of rationale. Be specific about why.
 - Our internal decision deadline — typically stated deadline minus enough time to draft, review, and approve a response. Flag it on the calendar.
 - Legal deadlines — statute of limitations on any underlying claim, contractual cure periods, forum-specific timelines.
 
-Ignoring a stated deadline entirely is a choice, not a default. Note that filing usually follows silence, not the deadline date.
 
 ### Step 6: Write the triage memo
 
@@ -220,10 +206,8 @@ If the user is a non-lawyer, add the "find-an-attorney" routing paragraph from s
 
 Based on the recommendation and user confirmation:
 
-- Respond firmly → hand off to `/ip-legal:cease-desist --send` with context pre-populated as a response letter (this triggers the send-mode gate anew).
 - Negotiate → start a holding letter / negotiation track in the matter.
 - Pre-empt or file to cancel → escalate to outside counsel per the practice profile's IP litigation row; do not draft.
-- Matter creation → if there isn't one and the matter is material, offer `/ip-legal:matter-workspace new <slug>` pre-populated.
 - Comply / ignore → log the decision in the matter history; issue or confirm the legal hold; close the triage record.
 
 ## Decision posture

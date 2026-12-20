@@ -4,7 +4,7 @@ from statistics import median
 from typing import Annotated, Any
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from openworkflows.analysis import dcf, reconcile
 
 server = FastMCP("OpenWorkflows Offline")
@@ -33,6 +33,13 @@ class Forecast(Input):
     nwcChange: Num
     cashTaxes: Num | None = None
     taxRate: Num | None = None
+
+    @model_validator(mode="after")
+    def validate_tax_source(self):
+        if (self.cashTaxes is None) == (self.taxRate is None):
+            raise ValueError("supply exactly one of cashTaxes or taxRate per forecast year")
+        return self
+
 class Scenario(Input):
     wacc: Num
     growth: Num

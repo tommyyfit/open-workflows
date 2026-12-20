@@ -128,12 +128,18 @@ def dcf(payload):
     valued = iso(model.get("valuationDate"))
     if (valued.month, valued.day) != (12, 31) or not 1 <= len(forecasts) <= 30 or len(scenarios) > 100:
         raise ValueError("annual year-end model requires 1–30 forecasts and at most 100 scenarios")
+    bridge = {key: number(model, key) for key in ("cash", "debt", "otherClaims") if model.get(key) is not None}
+    if any(value < 0 for value in bridge.values()):
+        raise ValueError("bridge balances must be nonnegative")
     flows = []
+    tax_overrides = []
     for i, row in enumerate(forecasts, 1):
         if type(row) is not dict or type(row.get("year")) is not int or row["year"] != valued.year + i:
             raise ValueError("forecast years must be contiguous after valuation date")
         ebit = number(row, "ebit")
         if "cashTaxes" in row:
+            if "taxRate" in row:
+                tax_overrides.append(row["year"])
             tax = number(row, "cashTaxes")
             if tax < 0:
                 raise ValueError("negative cash taxes are not supported")
@@ -162,11 +168,8 @@ def dcf(payload):
             terminal = flows[-1] * (1 + growth) / (wacc - growth)
         ev = None if terminal is None else sum(present) + terminal / factors[-1]
         equity = None
-        if ev is not None and all(model.get(k) is not None for k in ("cash", "debt", "otherClaims")):
-            cash, debt, claims = (number(model, k) for k in ("cash", "debt", "otherClaims"))
-            if min(cash, debt, claims) < 0:
-                raise ValueError("bridge balances must be nonnegative")
-            equity = ev + cash - debt - claims
+        if ev is not None and len(bridge) == 3:
+            equity = ev + bridge["cash"] - bridge["debt"] - bridge["otherClaims"]
         for result in [*present, terminal, ev, equity]:
             if result is not None and not math.isfinite(result):
                 raise ValueError("valuation overflow")
@@ -184,7 +187,8 @@ def dcf(payload):
             sensitivity.append({"wacc": row.get("wacc"), "growth": row.get("growth"), "invalid": str(error)})
     return {"currency": model["currency"], "unit": model["unit"], "fcff": flows,
             **result, "sensitivity": sensitivity, "approval_required": True,
-            "limitations": ["Illustrative end-of-year model; not advice.", "Unknown terminal or equity value is null."]}
+            "limitations": ["Illustrative end-of-year model; not advice.", "Unknown terminal or equity value is null."]
+            + (["Explicit cash taxes override supplied tax rates in years: " + ", ".join(map(str, tax_overrides))] if tax_overrides else [])}
 
 
 def analyze(workflow, payload):

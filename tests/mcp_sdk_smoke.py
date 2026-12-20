@@ -21,6 +21,16 @@ async def smoke():
     assert not res.isError and res.structuredContent[field]==want,(name,res)
    for name,args in [("summarize_table",{"columns":["x"],"rows":[[1,2]]}),("model_dcf",{}),("reconcile_transactions",dict(cases[0][1],dateToleranceDays=-1))]:
     assert (await c.call_tool(name,args)).isError,name
-   print("PASS protocol",init.protocolVersion,"tools=3 valid=3 invalid=3")
+   for fields in ({"taxRate": .5}, {}):
+    args = cases[1][1]
+    model = dict(args["model"])
+    fc = dict(args["forecasts"][0])
+    if fields:
+     fc.update(fields)
+    else:
+     model["cash"] = -10
+    assert (await c.call_tool("model_dcf", dict(args, forecasts=[fc], model=model))).isError
+   assert not any(t.name in {"list_files", "exec", "send", "write_file", "open_url"} for t in ts)
+   print("PASS protocol",init.protocolVersion,"tools=3 valid=3 invalid=5")
 if __name__=="__main__":
  asyncio.run(smoke())

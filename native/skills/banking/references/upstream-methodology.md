@@ -95,7 +95,7 @@ Operating expenses should model realistic operating leverage:
   - Debt Weight may be negative
   - WACC calculation adjusts accordingly
 
-**Typical WACC Ranges:**
+Use only user-supplied, sourced rate assumptions; no default WACC bands.
 
 ### Step 7: Discount Rate Application (5-10 Year Forecast)
 
@@ -151,19 +151,13 @@ Build **three sensitivity tables** at the bottom of the DCF sheet showing how va
 2. **Revenue Growth vs EBIT Margin** - Shows impact of top-line growth and operating leverage
 3. **Beta vs Risk-Free Rate** - Shows sensitivity to cost of equity components
 
-**Implementation**: These are simple 2D grids (NOT Excel's "Data Table" feature) with formulas in each cell. Each cell must contain a full DCF recalculation for that specific assumption combination. See Critical Constraints section for detailed requirements on populating all 75 cells programmatically using openpyxl.
-
-<correct_patterns>
-
-This section contains all the CORRECT patterns to follow when building DCF models.
+Recompute each supplied sensitivity cell from the full model. In this implementation MCP returns structured values; audited workbook generation is separate and is not included.
 
 ### Correct Sensitivity Table Implementation
 
-**IMPORTANT**: These are NOT Excel's "Data Table" feature. These are simple grids where you write regular formulas using openpyxl. Yes, this means ~75 formulas total (3 tables × 25 cells each), but this is straightforward and required.
 
 **Programmatic Population with Formulas:**
 
-Each sensitivity table must be fully populated with formulas that recalculate the implied share price for each combination of assumptions. **Do not use Excel's Data Table feature** (it requires manual intervention and cannot be automated via openpyxl).
 
 **Implementation approach - CONCRETE EXAMPLE:**
 
@@ -181,7 +175,6 @@ The formula in B88 should recalculate the implied price using:
 
 **Example formula structure:**
 
-**CRITICAL - Write a formula for EVERY cell in the 5x5 grid (25 cells per table, 75 cells total).** Use openpyxl to write these formulas programmatically in a loop. Do NOT skip this step or leave placeholder text.
 
 **Python implementation pattern:**
 
@@ -252,26 +245,19 @@ Create **two sheets**:
 
 ### Sensitivity Analysis (Bottom of DCF Sheet)
 
-**TERMINOLOGY REMINDER**: "Sensitivity tables" = simple 2D grids with row headers, column headers, and formulas in each data cell. NOT Excel's "Data Table" feature (Data → What-If Analysis → Data Table). You will use openpyxl to write regular Excel formulas into each cell.
+Sensitivity outputs are structured result rows, not executable workbook formulas.
 
 **Location**: Rows 87+ on DCF sheet (NOT a separate sheet)
 
 **Three sensitivity tables, vertically stacked:**
 
-1. **WACC vs Terminal Growth** (rows 87-100) - 5x5 grid = 25 cells with formulas
-2. **Revenue Growth vs EBIT Margin** (rows 102-115) - 5x5 grid = 25 cells with formulas
-3. **Beta vs Risk-Free Rate** (rows 117-130) - 5x5 grid = 25 cells with formulas
 
-**Total formulas to write: 75** (this is required, not optional)
 
-**CRITICAL**: All sensitivity table cells must be populated programmatically with formulas using openpyxl. DO NOT use linear approximation shortcuts. DO NOT leave placeholder text or notes about manual steps. DO NOT rationalize leaving cells empty because "it's complex" - use a Python loop to generate the formulas.
 
 **Table Setup:**
 1. Create table structure with row/column headers (the assumption values to test)
-2. Populate EVERY data cell with a formula that:
    - Recalculates the full DCF with those specific assumptions
    - Returns the implied share price for that scenario
-3. All cells must contain working formulas when delivered
 4. Format cells with conditional formatting: Green scale for higher values, red scale for lower values
 5. Bold the base case cell
 6. Leave 1-2 blank rows between tables

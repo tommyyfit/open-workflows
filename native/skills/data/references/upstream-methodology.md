@@ -87,7 +87,7 @@ Use the filter and interactivity implementation patterns below for dropdown filt
 
 ## Tips
 
-- Dashboards are fully self-contained HTML files -- share them with anyone by sending the file
+- Dashboards are fully self-contained HTML files -- return the local artifact for review; do not share or send it
 - For real-time dashboards, consider connecting to a BI tool instead. These dashboards are point-in-time snapshots
 - Request "dark mode" or "presentation mode" for different styling
 - You can request a specific color scheme to match your brand
