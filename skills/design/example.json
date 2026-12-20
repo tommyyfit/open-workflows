@@ -1,0 +1,8 @@
+{
+  "surface": "Fictional subscription form",
+  "observations": [
+    "Focus vanishes after dismissing the modal.",
+    "Submit button contrast not yet measured."
+  ],
+  "standard": "WCAG 2.2 AA"
+}

@@ -1,0 +1,11 @@
+{
+  "account": {
+    "name": "Harbor Field Services",
+    "segment": "Commercial maintenance"
+  },
+  "callGoal": "Determine whether a work-order handoff pilot is useful.",
+  "evidence": [
+    "Fictional June 2 discovery: three supervisors hand off overnight work by email.",
+    "Fictional June 3 follow-up: operations lead asks for a phone-only option; procurement owner unknown."
+  ]
+}

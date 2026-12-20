@@ -1,0 +1,40 @@
+{
+  "id": "design",
+  "version": "0.1.0",
+  "title": "Accessibility review with evidence",
+  "required": {
+    "surface": "text",
+    "observations": "list",
+    "standard": "text"
+  },
+  "steps": [
+    "Separate what can actually be checked from assumptions and declare scope.",
+    "Review keyboard focus, semantics, contrast, zoom/reflow, errors and reduced motion where observed. Record evidence and impact.",
+    "Recommend an actionable remediation and observable retest for every confirmed issue."
+  ],
+  "sections": [
+    "Scope and limitations",
+    "Findings by impact",
+    "Remediation and retest"
+  ],
+  "guardrails": [
+    "Do not assert conformance from partial checks; don't edit a live surface."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "design/skills/accessibility-review",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

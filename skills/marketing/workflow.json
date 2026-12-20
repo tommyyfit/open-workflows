@@ -1,0 +1,43 @@
+{
+  "id": "marketing",
+  "version": "0.1.0",
+  "title": "Launch campaign decision brief",
+  "required": {
+    "offer": "object",
+    "audience": "text",
+    "constraints": "object",
+    "signals": "list"
+  },
+  "steps": [
+    "Pick one audience and challenge, and remove claims not supported by evidence.",
+    "Select at most two channels. Assign owners, dependencies and deliverables; reconcile planned spend plus reserve to budget.",
+    "Define the primary metric, numerator, denominator and window. Specify a decision threshold and one controlled learning test."
+  ],
+  "sections": [
+    "Audience and proof",
+    "Channel and budget",
+    "Launch calendar",
+    "Measurement",
+    "Approval checklist"
+  ],
+  "guardrails": [
+    "Do not spend, publish or assert consent or experimental results."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "marketing/skills/campaign-plan",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

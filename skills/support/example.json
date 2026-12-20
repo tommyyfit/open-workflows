@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "FIC-12",
+      "summary": "Export fails for three users; CSV workaround works."
+    }
+  ],
+  "priorityPolicy": {
+    "P1": "Critical service unusable, many affected, no workaround",
+    "P2": "Core function severely degraded",
+    "P3": "Limited impact or workaround available",
+    "P4": "Routine request"
+  }
+}

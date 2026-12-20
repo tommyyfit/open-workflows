@@ -1,0 +1,42 @@
+{
+  "id": "law",
+  "version": "0.1.0",
+  "title": "IP demand letter for counsel review",
+  "required": {
+    "jurisdiction": "text",
+    "rightsClaim": "object",
+    "observations": "list",
+    "desiredOutcome": "text"
+  },
+  "steps": [
+    "Separate ownership or authorization evidence from observed use. Flag gaps in identity, rights, permission and evidence dates.",
+    "Return evidence intake rather than a draft if standing or the material is unresolved; treat potential exceptions as counsel questions.",
+    "If supported, draft proportionate voluntary requests for counsel review; provide evidence index and approval checklist."
+  ],
+  "sections": [
+    "Drafting readiness",
+    "Evidence gaps",
+    "Counsel-review draft or reason to defer",
+    "Checklist"
+  ],
+  "guardrails": [
+    "Do not determine infringement, invent deadlines or send letters. No unsupported threats, impersonation or bulk notices."
+  ],
+  "risk": "review_required",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/claude-for-legal",
+    "path": "ip-legal/skills/cease-desist",
+    "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b"
+  }
+}

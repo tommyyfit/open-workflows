@@ -1,0 +1,43 @@
+{
+  "id": "finance",
+  "version": "0.1.0",
+  "title": "Ledger and bank reconciliation",
+  "required": {
+    "period": "object",
+    "ledger": "list",
+    "bank": "list",
+    "policy": "object"
+  },
+  "steps": [
+    "Validate signed integer minor units, date bounds, ISO currency and unique row IDs per source; list out-of-period rows separately.",
+    "Pair only mutually unique candidates of equal currency and signed amount within date tolerance. Prefer a unique shared reference; report competing candidates rather than choosing.",
+    "Report matched IDs and rules, exceptions and source movement totals per currency. Do not equate transaction movement with an account balance."
+  ],
+  "sections": [
+    "Coverage",
+    "Matched pairs",
+    "Ambiguities and exceptions",
+    "Currency controls",
+    "Reviewer checks"
+  ],
+  "guardrails": [
+    "No postings, payments or inferred balances. No cross-currency or split matching; use redacted row IDs."
+  ],
+  "risk": "review_required",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt_and_local_analysis",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "finance/skills/reconciliation",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

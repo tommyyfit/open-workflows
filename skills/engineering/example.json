@@ -1,0 +1,10 @@
+{
+  "incident": "Fictional export queue lag after batch dispatch",
+  "observations": [
+    "14:05 UTC backlog grew from 20 to 400.",
+    "Worker CPU stayed within baseline."
+  ],
+  "serviceContext": {
+    "normalLatencySeconds": 30
+  }
+}

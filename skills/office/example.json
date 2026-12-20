@@ -1,0 +1,19 @@
+{
+  "task": "Add monthly totals for a fictional inventory",
+  "workbookMap": {
+    "sheets": [
+      "Intake",
+      "Catalogue"
+    ],
+    "protected": [
+      "Catalogue!A1:E50"
+    ],
+    "namedRanges": [
+      "InventoryLines"
+    ]
+  },
+  "changeScope": [
+    "Create Monthly Totals",
+    "Read InventoryLines without editing it"
+  ]
+}

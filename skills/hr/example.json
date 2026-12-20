@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "Czech Republic",
+  "employmentTerms": {
+    "role": "Onboarding coordinator",
+    "start": "2026-06-01",
+    "location": "Brno",
+    "type": "Full-time"
+  },
+  "compensation": {
+    "gross": 42000,
+    "currency": "CZK",
+    "period": "month"
+  },
+  "candidateReference": "Candidate A (fictional)"
+}

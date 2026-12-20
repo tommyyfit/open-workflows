@@ -1,0 +1,41 @@
+{
+  "id": "data",
+  "version": "0.1.0",
+  "title": "Decision-ready dashboard design",
+  "required": {
+    "decision": "text",
+    "dataset": "object",
+    "metrics": "list"
+  },
+  "steps": [
+    "Check grain, keys, time window, completeness, duplicates and freshness.",
+    "Define numerator, denominator, unit, filters and missing-value handling; reconcile a sample to source totals.",
+    "Choose a primary chart or table for the decision, one supporting view and explicit stale, empty or partial states."
+  ],
+  "sections": [
+    "Decision and audience",
+    "Data validation",
+    "Metric dictionary",
+    "Dashboard specification"
+  ],
+  "guardrails": [
+    "Avoid causal claims from descriptive views; never treat missing as zero or publish private data."
+  ],
+  "risk": "standard",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/knowledge-work-plugins",
+    "path": "data/skills/build-dashboard",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  }
+}

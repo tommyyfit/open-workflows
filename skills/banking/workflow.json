@@ -1,0 +1,42 @@
+{
+  "id": "banking",
+  "version": "0.1.0",
+  "title": "Unlevered discounted cash flow modeling",
+  "required": {
+    "model": "object",
+    "forecasts": "list",
+    "scenarios": "list"
+  },
+  "steps": [
+    "Require a currency, scale, year-end valuation date, contiguous annual forecasts and explicit decimal discount and growth rates.",
+    "Compute FCFF = EBIT × (1 − tax rate) + D&A − capex − change in operating working capital. Require explicit cash taxes for operating losses.",
+    "Discount forecast FCFF and sustainable terminal value separately. Compute equity only with a complete cash/debt/other-claims bridge. Recompute each supplied sensitivity cell."
+  ],
+  "sections": [
+    "Assumptions",
+    "Cash-flow forecast",
+    "Terminal and equity bridge",
+    "Sensitivity",
+    "Limitations"
+  ],
+  "guardrails": [
+    "Illustrative only, not for valuing banks or insurers. No trade advice or execution; withhold unsupported terminal or equity values."
+  ],
+  "risk": "review_required",
+  "required_tools": [],
+  "optional_integrations": [
+    "explicitly authorized read-only connector"
+  ],
+  "approval": "No external action; human review before relying on or sending the output",
+  "compatibility": [
+    "ChatGPT via paste or attachment",
+    "generic text model"
+  ],
+  "execution": "prompt_and_local_analysis",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "anthropics/financial-services",
+    "path": "plugins/agent-plugins/model-builder/skills/dcf-model",
+    "commit": "18162e3e891fc005e5e44523e392e73a1a202da8"
+  }
+}
