@@ -93,6 +93,21 @@ class DashAndPackages(unittest.TestCase):
                 self.assertEqual(len([s for s in z.namelist() if s.startswith("workflows/")]), 15)
                 self.assertIn("approve", z.read("workflows/hr.md").decode().lower())
 
+    def test_tracked_handbook_matches_builder(self):
+        tracked = ROOT / "adapters/chatgpt/OpenWorkflows-Dots.md"
+        with tempfile.TemporaryDirectory() as work:
+            build(Path(work))
+            generated = Path(work) / tracked.name
+            self.assertEqual(tracked.read_text(encoding="utf-8"), generated.read_text(encoding="utf-8"))
+
+    def test_data_example_aligns_date_and_queue_columns(self):
+        dataset = read_json(SKILLS / "data/example.json")["dataset"]
+        from datetime import date
+        for row in dataset["rows"]:
+            record = dict(zip(dataset["columns"], row))
+            self.assertEqual(date.fromisoformat(record["date"]).isoformat(), record["date"])
+            self.assertIn(record["queue"], {"Help", "Returns"})
+
     def test_native_archives_match_module_and_keep_original_contract(self):
         from io import BytesIO
         for path in SKILLS.glob("*/workflow.json"):

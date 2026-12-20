@@ -36,6 +36,8 @@ Independent project. Not affiliated with Anthropic, OpenAI or any other provider
 
 ## ChatGPT Dots and optional Skills
 
+**[Download the ready-to-attach Markdown handbook](https://raw.githubusercontent.com/tommyyfit/open-workflows/main/adapters/chatgpt/OpenWorkflows-Dots.md)** or [view it on GitHub](adapters/chatgpt/OpenWorkflows-Dots.md). Save the raw file and attach it in your Dot conversation. No build or Actions download is needed.
+
 See the [installation and usage guide](adapters/chatgpt/README.md#phase-2--chatgpt-dots).
 ChatGPT Dots uses a reusable attachment; it does not depend on native Skills,
 a server, MCP or an API key. Optional native Skills are instruction-only archive

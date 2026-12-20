@@ -4,8 +4,8 @@
     "grain": "queue/day",
     "updatedAt": "2026-06-08",
     "columns": [
-      "queue",
       "date",
+      "queue",
       "opened",
       "resolved",
       "captureComplete"
