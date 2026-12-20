@@ -1,14 +1,25 @@
 # OpenWorkflows
 
-**Workflows for AI-assisted work you can check before acting.** Turn meeting notes into a call brief, two transaction exports into a reconciliation, or a messy table into a data-quality report. Each workflow tells you what inputs it needs, what to return, and what to flag for human review.
+**15 Agent Skills for work you can check before acting.** Turn meeting notes into a call brief, transaction exports into a reconciliation, or a messy table into a data-quality report. Use the instructions in chat or run supported calculations locally.
 
-[Try it in ChatGPT](#try-it-in-chatgpt) · [Run the local demo](#run-the-local-demo) · [Browse the 15 workflows](#workflow-directory) · [Build or integrate](#build-or-integrate) · [Contribute](#contribute)
+[Try it in ChatGPT](#try-it-in-chatgpt) · [Run the local demo](#run-the-local-demo) · [Browse the 15 workflows](#workflow-directory) · [Build or integrate](#build-or-integrate) · [Repository layout](#repository-layout) · [Contribute](#contribute)
 
 ## Try it in ChatGPT
 
 **No plugin installation, ZIP or API key.** If your chat can read GitHub links, copy this prompt as-is:
 
-> Read the [OpenWorkflows Markdown handbook](https://github.com/tommyyfit/open-workflows/blob/main/adapters/chatgpt/OpenWorkflows-Dots.md) and use only its Sales workflow. These notes are fictional: A bakery owner wants a site that makes cake orders easier. Current orders come through Instagram DMs. The deadline and budget are unknown. Draft a short call brief with a goal, three discovery questions, and what we should not promise yet. Separate the supplied facts from open questions. Do not send anything. If you cannot open the handbook, tell me before drafting.
+```text
+Read the OpenWorkflows handbook:
+https://github.com/tommyyfit/open-workflows/blob/main/adapters/chatgpt/OpenWorkflows-Dots.md
+
+Use the Sales workflow. These notes are fictional: a bakery wants a site that
+makes cake orders easier. Orders currently come through Instagram DMs.
+The deadline and budget are unknown.
+
+Return the call goal, a timed agenda, three discovery questions, and what not to
+promise yet. Separate facts from open questions and flag missing inputs.
+Draft only. If you cannot open the handbook, tell me before drafting.
+```
 
 If your chat cannot read the link, attach [this one Markdown file](https://raw.githubusercontent.com/tommyyfit/open-workflows/main/adapters/chatgpt/OpenWorkflows-Dots.md). For shorter context, use the [individual Sales instructions](native/skills/sales/SKILL.md) and [their methodology](native/skills/sales/references/upstream-methodology.md) instead. Use fictional or redacted inputs. This is manual use of the instructions, not automatic Skill activation.
 
@@ -25,6 +36,8 @@ python3 scripts/benchmark_review.py
 The example checks **120 matchable transaction pairs**, **20 ambiguous cases**, and **20 same-amount pairs in different currencies**. OpenWorkflows matched all 120 expected pairs with zero false matches, left the ambiguous cases for review, and did not join the cross-currency pairs. This is a [controlled fixture](docs/BENCHMARK.md), not a claim about real-world error rates or a comparison against ChatGPT.
 
 ## Workflow directory
+
+Each Skill has a `SKILL.md` that defines when to use it, what evidence it needs, and how to check the output. Supporting methodology lives beside it, not in the chat prompt. Start with one Skill rather than handing the model the whole repository.
 
 | Workflow | What you get |
 | --- | --- |
@@ -55,6 +68,18 @@ The example checks **120 matchable transaction pairs**, **20 ambiguous cases**, 
 
 The portable bundle does not configure or install the MCP server. The MCP companion is a separate **local** process, not a hosted ChatGPT connector. Install only where your host supports the format. Nothing here automatically connects accounts, sends messages, posts accounting entries, or grants permissions.
 
+## Repository layout
+
+| Location | Start here for… |
+| --- | --- |
+| [`native/skills/`](native/skills) | The 15 modular Skills and their supporting references |
+| [`adapters/chatgpt/`](adapters/chatgpt) | The no-install handbook and chat setup |
+| [`openworkflows/`](openworkflows) | The Python CLI, calculations and local MCP server |
+| [`scripts/`](scripts) | Package builders and synthetic benchmark |
+| [`tests/`](tests) | Regression tests, MCP smoke test and evaluation fixtures |
+
+**Read one Skill end to end:** Open [Sales `SKILL.md`](native/skills/sales/SKILL.md) and its [supporting reference](native/skills/sales/references/upstream-methodology.md). Notice that the workflow defines a deliverable (agenda, questions, follow-up draft), flags missing attendee information, and stops short of emailing or editing a CRM. Use the same three checks when proposing a Skill: **what should trigger it, what evidence does it need, and what must it never do on its own?**
+
 ## Verification and limits
 
 - **Verified locally:** tests cover the package builder, supplied-input calculations, workbook copy safeguards and the standalone handoff. The official MCP SDK exercised all three local tools, including invalid-input handling. [GitHub Actions](https://github.com/tommyyfit/open-workflows/actions) · [Verification notes](docs/BENCHMARK.md)
@@ -67,4 +92,4 @@ A useful first contribution is a small fictional fixture that demonstrates a wro
 
 [Apache-2.0 license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.json) · [Project brief](docs/OPENAI_PROJECT_BRIEF.md)
 
-Independent project. Not affiliated with or endorsed by Anthropic or OpenAI. Selected methods are adapted from pinned Apache-licensed sources; the repository records what was adapted and what was left out.
+Independent project. Not affiliated with or endorsed by Anthropic or OpenAI. The catalog layout takes inspiration from [Anthropic's Agent Skills repository](https://github.com/anthropics/skills). Separately, adapted methods and their pinned Apache-licensed sources are tracked in the provenance records above.
