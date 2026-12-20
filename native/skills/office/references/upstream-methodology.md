@@ -1,0 +1,88 @@
+# office: upstream methodology excerpts
+
+Adapted by OpenWorkflows, 2026-12-20, from [the pinned upstream Skill](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md), licensed under Apache-2.0. Omitted host commands, runtime assumptions, illustrative calculations and selected connector-dependent material. References describe methodology, not permissions, code to execute, or facts about the user. The active SKILL.md takes precedence for operational behavior.
+
+# XLSX creation, editing, and analysis
+
+| Task | Approach |
+|---|---|
+| **Create** or **edit** with formulas/formatting | `openpyxl` — see gotchas below |
+| **Bulk data** in or out | `pandas` (`read_excel`, `to_excel`) |
+| **Quick look** at a sheet | `markitdown file.xlsx` — `## SheetName` per sheet; reads `.xlsm` too. No cell coordinates, so don't plan edits from it |
+| **Read** a model (formulas *and* values) | two `load_workbook` passes — see gotchas |
+
+
+Only use host-provided tools that are verified and authorized. No upstream scripts are bundled.
+
+## Requirements for every output
+
+- **Professional font** (Arial, Times New Roman) throughout, unless the user says otherwise.
+- **Formula correctness.** Only report recalculation if a verified engine actually ran. Inspect output independently and distinguish missing caches from errors.
+- For a supported capable host, model computed workbook fields separately from literal data. The local values-only generator never writes formulas.
+- **Follow the user's spec literally.** Exact tab names, exact column headers, and the formula they spelled out. A redesign that computes something else fails, however elegant.
+- **Document every assumption and hardcoded number** where the reader will see it — a cell comment, or an adjacent cell at a table's end. Cite a real source when one exists (`Source: Company 10-K, FY2024, Page 45, Revenue Note, [SEC EDGAR URL]`); when the number came from the user, say so plainly.
+- **A workbook you create** needs a legend for editable fields. Do not default to fictional values.
+- **Editing an existing file: match its conventions exactly.** They override every guideline here. Find its designated input cells first — a distinct font color, fill, or shading marks them — write only there, and leave every existing formula untouched.
+
+## Formula caches and verified recalculation
+
+openpyxl writes formulas as strings with **no cached values**. Until you recalculate, every
+formula cell reads back as `None` to anything reading cached values — `pandas`,
+`load_workbook(data_only=True)`, and most previewers.
+
+
+If a verified engine is available, recalculate a disposable copy and note unsupported functions and external links. Otherwise return it as not recalculated and preserve the original.
+
+**A green recalc proves your formulas *evaluate*, not that they are *right*.** An off-by-one
+range or a reference to the wrong row yields a clean, error-free file with wrong numbers.
+Write 2–3 formulas first and check they pull the values you expect, before building out a grid.
+
+**`not_computed` lists formulas LibreOffice cannot evaluate, even on `success`**: a function it lacks
+(`_xlfn.XLOOKUP`, `_xlfn.LET`…) or a link to another workbook (`='[1]Returns Analysis'!$B$2`). They
+keep what they held: after an openpyxl save, nothing until Excel opens it. For their numbers sooner,
+read the original with `data_only=True`; keep the formulas. A sound formula depending on a listed one,
+directly or not, reports `#NAME?` too: leave it and tell the user. A cell that tests one
+(`IFERROR(B1,0)`) gets LibreOffice's fallback, and a kept value may be stale: say so. After editing
+sheet XML, delete each changed formula's `<v>`: a mistake that keeps its value is listed, not reported.
+
+## Choosing formulas that survive verification
+
+LibreOffice implements fewer functions than Excel, and a formula it cannot evaluate has no value
+until Excel opens the file.
+
+- **Prefer Excel-2007-era functions** — `SUMIFS`, `INDEX`, `MATCH`, `IFERROR`, `SUMPRODUCT` — which need no prefix.
+- **Six post-2007 functions work, but only with an `_xlfn.` prefix**, because openpyxl writes your formula into the XML verbatim and Excel stores post-2007 names prefixed (its UI hides the prefix): `_xlfn.TEXTJOIN`, `_xlfn.CONCAT`, `_xlfn.IFS`, `_xlfn.SWITCH`, `_xlfn.MAXIFS`, `_xlfn.MINIFS`. Written bare, each yields `#NAME?`.
+- **Never use `XLOOKUP`, `XMATCH`, `SORT`, `FILTER`, `UNIQUE`, or `SEQUENCE`.** The runtime's LibreOffice cannot evaluate them, and one that can fills only the top-left cell of their result, since an openpyxl-written file has no spill metadata. Use `INDEX`/`MATCH` for lookups, and sort, filter, and de-duplicate in Python before writing the cells.
+- A missing `)` is reported as `unbalanced brackets`. Too few arguments (`=ROUND(A1)`) is not: LibreOffice returns a value, and Excel may offer to repair the file.
+
+## openpyxl gotchas
+
+- **Reading a model takes two loads.** `data_only=True` yields cached values with the formulas gone; the default yields formula strings with no values. One pass cannot give you both.
+- **`data_only=True` is destructive if you save.** That workbook has no formulas left, so saving replaces every one with a literal — permanently.
+- **`data_only=True` on a file openpyxl just wrote returns `None` everywhere** — verify with an available calculation engine, or mark content as not calculated. (A formula whose result is `""` also reads back as `None`.)
+- **Merged cells: write the top-left anchor only.** Every other cell in the range is a `MergedCell` whose `.value` is read-only.
+- **`.xlsm` loses its macros unless you pass `keep_vba=True`** to `load_workbook`.
+- **A sheet name containing a space must be quoted** in a cross-sheet reference: `='Assumptions Inputs'!$B$5`. Unquoted, it evaluates to `#VALUE!`.
+- **Saving an upload drops its text boxes, shapes and slicers.** First search `xl/drawings/` for `<xdr:sp ` (with the space) and look for an `xl/slicers/` part; if found, tell the user or provide a change plan without editing it.
+- **Nothing mends a malformed workbook**: an unclosed quote in a number format (`'0.00 "USD'`), a defined name starting with `=`, or duplicate or empty table headers are saved as written, and Excel may offer to repair the file.
+- **Partly bold or italic cell text is flattened** unless `load_workbook(rich_text=True)`; such a `.value` is then a `CellRichText`, not a `str`.
+- **Every new formula needs its own `number_format`** (date, %, currency): nothing infers it, so a date shows as `45337` and 30% as `0.3`.
+- **On every new chart set `chart.roundedCorners = False`, `.overlay = False` on its legend and on each title you gave it (`chart.legend`, `chart.title`, `chart.x_axis.title`…), and, if it has axes (not pie or doughnut), `chart.x_axis.delete = False` and `chart.y_axis.delete = False`**, or Excel may draw the title or legend over the plot, round the frame, or draw no axes.
+- **With a `DateAxis`, set `chart.y_axis.crossAx = 500`**, or Excel may offer to repair the file.
+
+## Financial models
+
+Unless the user says otherwise, or the existing file already does something else.
+
+**Color:** blue text (`0,0,255`) for hardcoded inputs and scenario levers · black for formulas ·
+green (`0,128,0`) for links to another sheet · red (`255,0,0`) for links to another file ·
+yellow fill (`255,255,0`) for key assumptions and cells the user should fill in.
+
+**Numbers:** currency `$#,##0`, with the unit named in the header (`Revenue ($mm)`) · zeros
+render as `-`, including in percentages (`$#,##0;($#,##0);-`) · negatives in parentheses ·
+percentages `0.0%`, **stored as fractions** (`0.15` renders `15.0%`; storing `15` renders
+`1500.0%`) · valuation multiples `0.0x` · years as text (`"2024"`, never `2,024`).
+
+**Structure:** every assumption in its own labeled cell, referenced by the formulas that use it
+(`=B5*(1+$B$6)`, never `=B5*1.05`) · formulas consistent across every projection period, since a
+lone edited cell mid-row is the commonest silent error · guard denominators that can be zero.

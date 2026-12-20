@@ -109,7 +109,7 @@ def edit_copy(source, destination, patches):
     if type(patches) is not list or not 1 <= len(patches) <= 100:
         raise ValueError("supply 1–100 edits")
     from openpyxl.cell.cell import MergedCell
-    from openpyxl.utils.cell import coordinate_to_tuple
+    from openpyxl.utils.cell import column_index_from_string, coordinate_to_tuple
     from .artifacts import validate_table
     seen, changes = set(), []
     for patch in patches:
@@ -122,8 +122,16 @@ def edit_copy(source, destination, patches):
         if r > 1048576 or c > 16384 or (name, coord) in seen:
             raise ValueError("invalid or duplicate edit coordinate")
         seen.add((name, coord))
-        cell = book[name][coord]
-        if isinstance(cell, MergedCell) or coord in book[name].merged_cells or cell.data_type in {"f", "e"} or book[name].sheet_state != "visible":
+        sheet = book[name]
+        row_dim = sheet.row_dimensions.get(r)
+        hidden_column = any(
+            dim.hidden and (dim.min or column_index_from_string(key)) <= c
+            <= (dim.max or column_index_from_string(key))
+            for key, dim in sheet.column_dimensions.items()
+        )
+        cell = sheet[coord]
+        if (isinstance(cell, MergedCell) or coord in sheet.merged_cells or cell.data_type in {"f", "e"}
+                or sheet.sheet_state != "visible" or (row_dim is not None and row_dim.hidden) or hidden_column):
             raise ValueError("formulas, errors, merged and hidden cells cannot be edited")
         if type(cell.value) is not type(patch["expected"]) or cell.value != patch["expected"]:
             raise ValueError("expected value does not match; no edits were saved")
