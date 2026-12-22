@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Updated the optional offline MCP SDK from 1.29.0 to the supported 1.x security release 1.30.0. The server remains stdio-only; no HTTP transport is introduced.
+
 - Included five original review-first Skills for project handoff, citation audit, meeting commitments, document comparison, and dataset reconciliation. Added 30 evaluation cases and a manual chat companion.
 
 - Fifteen original guided workflows, a provider-neutral CLI and a manual ChatGPT adapter.
