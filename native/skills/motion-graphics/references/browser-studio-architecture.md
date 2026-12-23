@@ -1,68 +1,59 @@
-# Browser studio architecture
+# ChatGPT motion-graphics production architecture
 
-## Product direction
-A browser-first creative editor that a user opens as a normal website. No desktop app installation, no account, no paid credits and no cloud rendering. Projects and media remain in the browser's local storage unless the user exports them.
+## Purpose
+This is the internal production architecture used by the ChatGPT motion-graphics Skill. It is not a specification for a standalone editor or app. For each request, create only the browser composition and controls needed for that particular video. Reuse code patterns where helpful, but do not build a persistent editor UI unless the user explicitly requests one.
 
-## Core modules
+## Production pipeline
+1. Creative brief and verified fact/asset inventory.
+2. Story concept, beat sheet and shot list.
+3. Three.js scene and camera choreography.
+4. HTML/CSS/SVG typography and graphic overlays.
+5. Timeline clock and deterministic animation functions.
+6. Web Audio sound effects and synchronization.
+7. Browser preview and capability detection.
+8. User-initiated local recording/export.
+9. Inspection of the actual exported media and delivery of source/assets.
 
-### 1. Project document
-Versioned JSON document:
-- project metadata and export settings;
-- ordered scenes;
-- 2D layers (text, shape, image, vector);
-- 3D layers (mesh, light, camera, text);
-- keyframes, easing curves and scene transitions;
-- audio clips and timing metadata;
-- asset manifest with type, size, hash and local/embedded storage reference.
+## Scene graph
+Use Three.js for 3D geometry, materials, lighting, cameras, particles and animation. Use HTML/SVG/Canvas for crisp 2D typography, UI, shapes and overlays. Compose them in a single visual story with deliberate z-order, coordinate systems and mobile-safe layout.
 
-Do not store executable source in project documents. Imported JSON must be schema-validated before it reaches editor state.
-
-### 2. Scene graph
-Use Three.js for 3D. Use HTML/SVG/Canvas layers for typography and 2D graphics. A compositor maps all visual layers into a single composition output. Define z-order and coordinate spaces explicitly. 2D/3D should be composable in the same scene even if the first milestone supports only a subset.
-
-### 3. Timeline and deterministic clock
+## Timeline and deterministic clock
 The timeline is the source of truth:
 - timeline time is in seconds;
-- all animated properties are pure functions of time;
+- animated properties should be functions of time, not dependent on prior frames;
 - keyframes support linear, cubic Bezier, spring and step interpolation;
-- the preview clock can play, pause, scrub and jump to exact frames;
-- rendering a frame at time t must not depend on prior frames;
-- transitions use explicit in/out ranges and deterministic easing.
+- preview can play, pause, scrub and jump to exact frames;
+- rendering a frame at time t should not depend on earlier frames;
+- transitions have explicit in/out ranges and easing.
 
-This enables repeatable previews, scrubbing, thumbnails and export.
+For a short ad, this can be a small authored timeline in code. Do not implement a general-purpose timeline editor unless explicitly requested.
 
-### 4. Camera and motion system
-Use camera tracks and object tracks with position, rotation, scale, focal length/FOV, target and easing. Support reusable motion presets as editable keyframes rather than opaque effects. Use curves for camera paths and preserve a safe composition frame.
+## Motion and camera
+Use camera tracks and object tracks for position, rotation, scale, focal length/FOV, target and easing. Prefer camera splines and readable staging. Build anticipation, impact and settle into motion. Reusable motion patterns should remain editable rather than opaque presets.
 
-### 5. Browser renderer
-- Three.js WebGPURenderer is the preferred modern path where its feature set and browser support are suitable.
-- Retain a tested WebGL 2 fallback.
-- Use TSL/node materials for WebGPU-only shader work; do not assume legacy ShaderMaterial and EffectComposer compatibility with WebGPURenderer.
-- Keep typography and UI text in DOM/SVG overlays where possible for crispness and accessibility.
-- Use render scale, pixel ratio and post-processing quality tiers to control GPU load.
+## Renderer
+- Three.js WebGLRenderer is the compatibility default.
+- Feature-detect WebGPU and use WebGPURenderer only where supported and appropriate.
+- Retain a working WebGL 2 fallback.
+- Use TSL/node materials for WebGPU-specific shaders; do not assume legacy ShaderMaterial and EffectComposer compatibility with WebGPURenderer.
+- Keep typography in DOM/SVG overlays where possible.
+- Control GPU load with render scale, pixel ratio, geometry, texture sizes, particles and post-processing.
 
-### 6. Export
-First milestone: user-initiated MediaRecorder capture of canvas.captureStream() plus optional Web Audio audio stream. Detect supported MIME types. Do not promise MP4 if browser only supports WebM.
-Advanced milestone: frame-accurate WebCodecs export where supported, with a fallback and clear browser compatibility messaging. Preserve project frame rate and duration; test audio/video timestamps.
-Export must be local and must not upload media.
+## Audio
+Use Web Audio API or Three.js Audio for original sound design, timing, fades and mix. Audio playback and capture may require a direct user gesture. Verify that an audio track actually enters the recorded output. Use user-provided audio, original synthesized/recorded sound, or public-domain/CC0 audio with verified licensing.
 
-### 7. Persistence
-IndexedDB for projects and binary assets. Local autosave with visible state, undo/redo and recoverable backups. No telemetry or remote project sync by default. Provide JSON project export/import and a full media bundle.
+## Export
+- Prefer a user-initiated MediaRecorder capture of canvas.captureStream() plus optional Web Audio audio stream.
+- Detect actual supported MIME types at runtime; do not promise MP4 if the browser only supports WebM.
+- WebCodecs is an optional advanced path where exposed by the environment. It is not universally available.
+- Browser MediaRecorder commonly records in real time; do not promise frame-accurate offline export unless that capability is actually implemented and verified.
+- Keep export local. Do not upload private footage, assets or projects to third-party services.
 
-## Editor layout
-- Left rail: select, text, shapes, images, 3D primitives, camera, lights, assets.
-- Center: composition preview with safe-area overlays and playback.
-- Right inspector: transform, typography, material, camera, lighting and animation controls.
-- Bottom: scene strip and timeline with tracks, keyframes, snapping, zoom and playhead.
-- Top bar: project title, undo/redo, aspect ratio, preview quality, save state and export.
+## Security
+Follow [research and security audit](research-and-security-audit.md). Treat project JSON, SVG, images, fonts, GLTF/GLB/OBJ and audio as untrusted. Do not execute arbitrary imported JavaScript or fetch external URLs embedded in imported projects by default. Keep assets local and validate format, size and references.
 
-## Milestones
-1. **MVP:** browser shell, project JSON schema, Three.js stage, text/shape layers, timeline scrub/play, local save/load, browser video recording.
-2. **Motion system:** keyframes, easing curves, camera paths, scene transitions, reusable presets.
-3. **3D production:** materials, lights, shadows, model import with strict sanitization, depth and post-processing.
-4. **Compositing:** 2D/3D layer composition, masks, blend modes, typography overlays and audio timeline.
-5. **Export quality:** deterministic frame pipeline, WebCodecs where supported, export QA, project packaging.
-6. **Creative templates:** TOMMYY.WEB launch ad, website showcase, product reveal, offer ad and service explainer.
+## Performance
+Aim for responsive previews on the user's actual browser/GPU, but do not guarantee frame rates without profiling. Provide a reduced-quality preview path. Keep final output resolution separate from the preview resolution.
 
-## Performance targets
-Aim for responsive editing at 30–60 fps on modern desktop GPUs, but do not guarantee this without profiling. Provide low/medium/high quality preview tiers and cap texture/particle counts. The export path can run slower than real time when a supported deterministic frame encoder is available.
+## TOMMYY.WEB creative preset
+Use the brand preset in the main Skill. For a website showcase, use genuine supplied screenshots and approved claims. Never fabricate customer outcomes or pretend illustrative UI is a completed client project.
