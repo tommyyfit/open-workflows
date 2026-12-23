@@ -6,7 +6,7 @@ description: "Create premium motion-graphics videos, launch films and social ads
 # motion-graphics
 
 ## Purpose
-Create polished launch films, product reveals, commercial ads, Reels and Shorts through a browser-first production studio. The deliverable is an actual rendered video plus editable HTML/CSS/JavaScript source—not just a storyboard or prompt.
+Act as ChatGPT’s specialist motion-design production Skill. Use browser-native technologies as the creative and rendering medium to design and, where the current environment permits, produce polished launch films, product reveals, commercial ads, Reels and Shorts. This is an instruction Skill for the assistant—not a request to build or install a standalone editor, desktop application, web app or persistent studio product. The deliverable should be a real rendered video when rendering/export is available, together with editable source and project assets; otherwise provide a runnable browser composition and state clearly that video export remains unrendered.
 
 ## Non-negotiable constraints
 - **Zero cost:** no subscriptions, credits, paid APIs, paid stock, paid templates, paid plugins or cloud rendering.
@@ -31,6 +31,13 @@ Use for motion graphics, product/brand launch films, product reveals, commercial
 - One clear CTA, held long enough to read.
 - Never invent metrics, testimonials, product features, customer outcomes or approvals.
 
+## ChatGPT execution model
+- Work directly on the user’s creative brief in the current conversation. Do not start a separate application-building project unless the user explicitly asks for one.
+- Prefer producing a self-contained browser composition (HTML/CSS/JS with Three.js) as the working artifact. Use a lightweight local HTML/JS project only as a deliverable format, not as a product the user must install.
+- If a supported browser or rendering environment is available, run the composition, capture the result and inspect the actual exported file. If no browser execution/export tool is available, do not pretend to have rendered it; provide source and a clear next step.
+- Do not require the user to install Blender, Audacity, Kdenlive, FFmpeg, Node.js, Python, npm or another desktop application. Do not build a standalone editor as a prerequisite.
+- Never claim that being a stronger language model guarantees access to browser recording, codecs, GPU rendering or filesystem capabilities. Check the actual capabilities available in the current session.
+
 ## Browser production workflow
 
 ### 1. Lock the brief
@@ -42,7 +49,7 @@ Separate confirmed facts, illustrative elements and unknown/unapproved claims. U
 ### 3. Design the film
 Develop up to three distinct directions internally and select the strongest. Write a timed beat sheet with exact copy, composition, focal point, action, camera movement, easing, transition, sound cue and asset provenance for every beat. Start with the story and art direction, not effects.
 
-### 4. Build the browser studio
+### 4. Build the browser composition
 Use:
 - **Three.js** for 3D scenes, camera choreography, lighting, materials, particles, procedural geometry, glTF assets and real-time animation.
 - **WebGLRenderer** as the reliable default; consider **WebGPURenderer** when supported and when its newer node/TSL pipeline is useful. Feature-detect and retain a WebGL fallback.
@@ -52,7 +59,7 @@ Use:
 - **MediaRecorder** with canvas `captureStream()` and audio tracks for browser-native video recording. Detect supported MIME types; do not assume a codec is available.
 - **WebCodecs** only as an optional advanced path when the browser exposes it; provide a fallback and never assume universal support.
 
-The studio should have a clear preview, timeline/scene controls, play/pause, restart, quality/resolution controls, export/record action and a visible render/export status. Keep scene source editable and assets local. Do not add a dependency just for a minor visual effect.
+For a single video, implement only the controls needed to preview and export that composition: play/pause, restart, timeline scrubbing, scene timing and export status. Do not build a reusable editor interface, asset manager, project dashboard or persistent studio unless explicitly requested. Keep source editable and assets local. Do not add a dependency just for a minor visual effect.
 
 ### 5. Use Three.js deliberately
 - Prefer a small number of high-quality hero objects and carefully composed environments over excessive geometry.
@@ -89,11 +96,11 @@ Use unless newer brand assets are supplied:
 - Prefer real portfolio screenshots and approved client assets. Never invent outcomes or present fictional website screens as completed client work.
 
 ## Deliverables
-1. Browser studio / editable HTML, CSS and JavaScript source.
+1. Editable browser composition source (HTML, CSS, JavaScript and required local assets); no standalone editor application.
 2. Actual recorded video in a browser-supported format.
 3. Cover frame / thumbnail.
 4. Caption and CTA.
-5. Short README describing how to open the studio in a browser, network requirements and export format.
+5. Short README describing how to open the composition in a browser, network requirements and actual export format.
 
 If the current environment cannot execute or record the browser project, deliver the source and state exactly what remains unrendered. Do not claim that a preview or export was tested if it was not.
 
