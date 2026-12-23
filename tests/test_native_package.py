@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM_SKILLS = set("sales marketing finance legal hr support operations product data design engineering small-business banking law office".split())
-NEW_SKILLS = set("citation-audit commitment-ledger dataset-reconciliation project-handoff revision-diff".split())
+NEW_SKILLS = set("citation-audit commitment-ledger dataset-reconciliation project-handoff revision-diff research-visuals".split())
 SKILLS = UPSTREAM_SKILLS | NEW_SKILLS
 
 
@@ -15,7 +15,7 @@ SKILLS = UPSTREAM_SKILLS | NEW_SKILLS
 class NativeIntegrationTests(unittest.TestCase):
     def pack(self, selected=None):
         from scripts.build_portable_plugin import package
-        return package(ROOT / "native", "0.4.0", selected=selected)
+        return package(ROOT / "native", "0.5.0", selected=selected)
 
     def test_native_suite_matches_source_paths_and_contains_no_demo(self):
         data = self.pack()
@@ -35,7 +35,7 @@ class NativeIntegrationTests(unittest.TestCase):
                 self.assertNotIn("recalc.py", note)
                 self.assertNotIn("send the reminder via PayPal", note)
 
-    def test_five_new_individual_packages_include_original_example(self):
+    def test_six_new_individual_packages_include_original_example(self):
         for slug in sorted(NEW_SKILLS):
             with self.subTest(slug=slug), ZipFile(io.BytesIO(self.pack(slug))) as archive:
                 self.assertIsNone(archive.testzip())

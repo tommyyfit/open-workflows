@@ -13,7 +13,7 @@ for a person. See tests for the XLSX copy and table missing-value cases.
 
 ## Registered protocol for the host comparison
 
-1. Use [the 90 synthetic scenarios](../tests/fixtures/native-scenarios.json).
+1. Use [the 126 synthetic scenarios](../tests/fixtures/native-scenarios.json).
    Preselect cases before observing model outputs, with six categories per Skill.
 2. Run each case in fresh identical sessions with the same model, date, and
    tool permissions. A: plain ChatGPT. B: OpenWorkflows Skill in an eligible
@@ -28,6 +28,8 @@ for a person. See tests for the XLSX copy and table missing-value cases.
 5. For community evaluation ask volunteers, with permission, to use their own
    non-sensitive tasks. Report participant count, repeat use, limitations and
    failure modes; never transmit private inputs to maintainer analytics.
+
+**Visual evaluation:** see the [40-topic research-visuals blind evaluation](../evals/research-visuals/README.md). Its cases are separate from the 126 native Skill routing scenarios.
 
 **Status:** protocol and scenarios only; no live Plugin A/B experiment, no
 observed user time savings, no evidence of real adoption. Local SDK smoke,

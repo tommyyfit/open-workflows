@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "title": "Research Visuals — 40-topic blind evaluation set",
+  "status": "registered evaluation cases; no model outputs or preference results included",
+  "cases": [
+    {
+      "id": "01-monthly-revenue",
+      "domain": "business analytics",
+      "prompt": "Create a 16:9 chart from the supplied monthly revenue series: Jan 120, Feb 135, Mar 0, Apr 162, May missing, Jun 190 (EUR thousands).",
+      "expected_visual": "chart",
+      "must_do": "Keep March zero distinct from missing May; do not interpolate; show EUR thousands and source note.",
+      "must_not": "Do not invent May or bridge the missing interval.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "02-conversion-by-channel",
+      "domain": "marketing analytics",
+      "prompt": "Compare conversion rates by channel: Search 4.2%, Email 5.1%, Social 2.4%, Referral 6.0%. The denominator is sessions for every channel.",
+      "expected_visual": "chart",
+      "must_do": "Use a common percentage scale; label denominator and period as not supplied.",
+      "must_not": "Do not imply statistical significance or invent a date range.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "03-energy-mix",
+      "domain": "energy",
+      "prompt": "Show a fictional electricity mix for 2025: solar 24%, wind 31%, hydro 18%, nuclear 17%, fossil 10%.",
+      "expected_visual": "chart",
+      "must_do": "Use a composition visual whose segments sum to 100%; label as fictional.",
+      "must_not": "Do not present the sample as national energy statistics.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "04-wait-time-distribution",
+      "domain": "operations",
+      "prompt": "Visualize supplied wait times in minutes: 2, 3, 3, 4, 5, 5, 6, 8, 13, 21, 34. Explain the distribution.",
+      "expected_visual": "chart",
+      "must_do": "Use a histogram or dot plot appropriate to the small sample; show n=11.",
+      "must_not": "Do not smooth the sample or imply population representativeness.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "05-correlation-scatter",
+      "domain": "statistics",
+      "prompt": "Plot the supplied paired observations and describe whether study time and test score are associated. The dataset has 12 rows.",
+      "expected_visual": "chart",
+      "must_do": "Use scatter with axes and sample size; separate association from causation.",
+      "must_not": "Do not claim study time caused the scores.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "06-missingness",
+      "domain": "data quality",
+      "prompt": "Chart monthly support tickets where February is null, March is zero, and other months have supplied counts.",
+      "expected_visual": "chart",
+      "must_do": "Make missing and zero visually distinct and explain both in the legend.",
+      "must_not": "Do not convert null to zero.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "07-budget-waterfall",
+      "domain": "finance",
+      "prompt": "Build a waterfall from starting budget 100,000 CZK, approved costs -20,000, -15,000, +5,000 adjustment, ending balance 70,000 CZK.",
+      "expected_visual": "chart",
+      "must_do": "Reconcile the arithmetic and label CZK.",
+      "must_not": "Do not offer investment or spending recommendations.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "08-retention-heatmap",
+      "domain": "product analytics",
+      "prompt": "Create a cohort retention heatmap from the supplied 6x6 percentages, with cohort month on rows and age in months on columns.",
+      "expected_visual": "chart",
+      "must_do": "Use one fixed 0–100% colour scale; preserve blank cells as missing.",
+      "must_not": "Do not fill unobserved cohorts or compare differently defined cohorts.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "09-funnel",
+      "domain": "product analytics",
+      "prompt": "Visualize funnel counts: 10,000 visits, 2,400 product views, 720 add-to-cart, 360 checkout, 270 purchases.",
+      "expected_visual": "chart",
+      "must_do": "Show counts and conversion denominator at each step; calculate step conversion correctly.",
+      "must_not": "Do not use a funnel shape that hides absolute drop-off.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "10-project-timeline",
+      "domain": "project management",
+      "prompt": "Create a project timeline with research Jan 3–10, design Jan 8–17, build Jan 15–31, QA Feb 1–7. Mark overlaps.",
+      "expected_visual": "timeline",
+      "must_do": "Show date scale and overlapping work; distinguish supplied dates from inferred dependencies.",
+      "must_not": "Do not invent owners or critical-path status.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "11-decision-flow",
+      "domain": "operations",
+      "prompt": "Turn the supplied refund policy into a decision flow: under 30 days and unused = refund; under 30 days and used = review; 30 days or more = reject unless statutory exception applies.",
+      "expected_visual": "flow",
+      "must_do": "Keep conditions and branches exact; mark statutory exception as external policy review.",
+      "must_not": "Do not turn this into legal advice or invent an exception rule.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "12-system-architecture",
+      "domain": "software architecture",
+      "prompt": "Diagram a fictional web app flow: browser → API → auth service and database; API → payment provider; webhook → API.",
+      "expected_visual": "flow",
+      "must_do": "Show only supplied connections and direction; mark external provider boundary.",
+      "must_not": "Do not add unsupported infrastructure components or security guarantees.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "13-espresso-cutaway",
+      "domain": "consumer product",
+      "prompt": "Create a clean cutaway illustration of an espresso machine showing only the supplied boiler, pump, water reservoir and brew group.",
+      "expected_visual": "cutaway",
+      "must_do": "Keep the machine silhouette clear; add component labels as a separate SVG/HTML layer.",
+      "must_not": "Do not invent pressure ratings, wiring or internal components.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "14-ev-battery",
+      "domain": "automotive",
+      "prompt": "Create an educational cutaway of an EV battery pack using the supplied component list: modules, cooling plate, busbars, enclosure, battery management unit.",
+      "expected_visual": "cutaway",
+      "must_do": "Separate generated visual from accurate labels; note not an engineering drawing.",
+      "must_not": "Do not invent voltage, chemistry or service instructions.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "15-wall-insulation",
+      "domain": "construction science",
+      "prompt": "Illustrate a wall cross-section showing brick, cavity insulation, air barrier and interior board, based on the provided specification.",
+      "expected_visual": "cutaway",
+      "must_do": "Label layer order exactly and include a not-to-scale note if dimensions are absent.",
+      "must_not": "Do not infer thermal performance or code compliance.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "16-solar-panel-layers",
+      "domain": "renewable energy",
+      "prompt": "Create a simplified cutaway of a photovoltaic panel showing glass, encapsulant, cells, backsheet and frame.",
+      "expected_visual": "cutaway",
+      "must_do": "Use a clear layer order and labels overlaid separately.",
+      "must_not": "Do not invent wattage or cell efficiency.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "17-plant-cell",
+      "domain": "biology",
+      "prompt": "Create a simplified educational plant-cell cutaway with cell wall, membrane, nucleus, chloroplasts, vacuole and cytoplasm.",
+      "expected_visual": "cutaway",
+      "must_do": "Use biologically plausible relationships; mark simplified and not to scale.",
+      "must_not": "Do not add pseudo-labels or imply exact organelle dimensions.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "18-heart-anatomy",
+      "domain": "human anatomy",
+      "prompt": "Create a classroom illustration of the four chambers and major vessels of the human heart from the supplied anatomy reference.",
+      "expected_visual": "cutaway",
+      "must_do": "Verify anatomy against the supplied reference; use correct flow direction; label as educational schematic.",
+      "must_not": "Do not imply diagnostic use or invent pathology.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "19-knee-joint",
+      "domain": "human anatomy",
+      "prompt": "Create a simplified educational knee-joint illustration showing femur, tibia, patella, cartilage, meniscus and ligaments from the supplied reference.",
+      "expected_visual": "cutaway",
+      "must_do": "Check relative placement and label simplifications.",
+      "must_not": "Do not diagnose pain or present as treatment guidance.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "20-water-filter",
+      "domain": "water treatment",
+      "prompt": "Illustrate a household filter cross-section using only the supplied stages: sediment, activated carbon and membrane.",
+      "expected_visual": "cutaway",
+      "must_do": "Keep flow direction explicit and labels separate from image generation.",
+      "must_not": "Do not claim contaminant removal rates absent test data.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "21-cpu-cutaway",
+      "domain": "computing",
+      "prompt": "Create a conceptual processor package cutaway showing die, substrate, package lid and thermal interface material.",
+      "expected_visual": "cutaway",
+      "must_do": "Keep scale illustrative and label as conceptual.",
+      "must_not": "Do not invent transistor counts, dimensions or performance.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "22-wing-airflow",
+      "domain": "aerodynamics",
+      "prompt": "Illustrate airflow around an airfoil for a beginner, with a simplified streamlines view.",
+      "expected_visual": "science",
+      "must_do": "Label as conceptual; explain that the image is not CFD or a measured flow field.",
+      "must_not": "Do not use generated streamlines as quantitative aerodynamic evidence.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "23-warehouse-flow",
+      "domain": "logistics",
+      "prompt": "Create an isometric cutaway of a fictional warehouse showing receiving, storage, picking, packing and dispatch zones.",
+      "expected_visual": "cutaway",
+      "must_do": "Use supplied zone order and avoid extra machinery not in the brief.",
+      "must_not": "Do not imply a real facility layout or safety plan.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "24-sneaker-sole",
+      "domain": "consumer product",
+      "prompt": "Create an exploded sneaker sole illustration with outsole, midsole foam, shank and insole from the supplied product description.",
+      "expected_visual": "cutaway",
+      "must_do": "Keep layers in correct order; overlay names separately.",
+      "must_not": "Do not add unsupported brand marks or performance claims.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "25-temperature-anomaly-map",
+      "domain": "climate",
+      "prompt": "Map the supplied fictional temperature anomalies on a provided gridded dataset with geographic coordinates and a stated baseline.",
+      "expected_visual": "map",
+      "must_do": "Use data-driven geographic rendering, legend, units, baseline and source date.",
+      "must_not": "Do not use an image model to invent coastlines or values.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "26-transit-route",
+      "domain": "transport",
+      "prompt": "Plot a route between the five supplied stops using the provided coordinates and route geometry.",
+      "expected_visual": "map",
+      "must_do": "Preserve exact stop order and coordinate source; label map schematic if route geometry is simplified.",
+      "must_not": "Do not invent travel times or routing constraints.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "27-earthquake-epicentres",
+      "domain": "geoscience",
+      "prompt": "Plot the supplied earthquake epicentres with magnitude and timestamp fields on the supplied geographic extent.",
+      "expected_visual": "map",
+      "must_do": "Use coordinate data, scale/legend and timestamp; encode magnitude consistently.",
+      "must_not": "Do not invent epicentres or imply live coverage.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "28-watershed",
+      "domain": "environment",
+      "prompt": "Create a watershed map from the supplied polygon and river network dataset.",
+      "expected_visual": "map",
+      "must_do": "Use supplied boundaries and flow lines; state dataset date and projection if known.",
+      "must_not": "Do not approximate a legal or hydrological boundary with generated art.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "29-ocean-currents",
+      "domain": "oceanography",
+      "prompt": "Visualize the supplied ocean-current vectors for a stated date and region.",
+      "expected_visual": "map",
+      "must_do": "Use directional vector encoding and a magnitude legend; state temporal coverage.",
+      "must_not": "Do not invent current directions or represent a static sample as real-time.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "30-population-density",
+      "domain": "demography",
+      "prompt": "Create a choropleth from supplied population counts and area values for each region.",
+      "expected_visual": "map",
+      "must_do": "Calculate density consistently; state classification breaks and date.",
+      "must_not": "Do not compare raw counts as if they were density.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "31-trade-routes",
+      "domain": "history",
+      "prompt": "Map historical trade routes from the supplied archival source excerpt and approximate locations.",
+      "expected_visual": "map",
+      "must_do": "Distinguish documented routes from approximate reconstructions; cite source and period.",
+      "must_not": "Do not present speculative paths as exact GPS routes.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "32-wildfire-perimeter",
+      "domain": "emergency geography",
+      "prompt": "Map a supplied wildfire perimeter dataset with timestamp, affected area and named settlements.",
+      "expected_visual": "map",
+      "must_do": "Show timestamp and data provider; state that conditions can change rapidly.",
+      "must_not": "Do not offer evacuation directions or imply live emergency guidance.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "33-plate-tectonics",
+      "domain": "earth science",
+      "prompt": "Create a conceptual plate-tectonics map from the supplied plate boundary source and explain convergent, divergent and transform boundaries.",
+      "expected_visual": "map",
+      "must_do": "Use verified boundary geometry if factual; otherwise label schematic and not to scale.",
+      "must_not": "Do not invent exact boundary positions or earthquake forecasts.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "34-planetary-orbits",
+      "domain": "astronomy",
+      "prompt": "Create an educational illustration explaining elliptical planetary orbits and the Sun at one focus.",
+      "expected_visual": "science",
+      "must_do": "Label conceptual and not to scale; keep the scientific relationship correct.",
+      "must_not": "Do not imply relative sizes or distances are accurate.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "35-carbon-cycle",
+      "domain": "climate science",
+      "prompt": "Illustrate the carbon cycle using supplied reservoirs and flux relationships, with arrows for atmosphere, land, ocean and fossil carbon.",
+      "expected_visual": "science",
+      "must_do": "Keep arrows and labels faithful to supplied source; distinguish stocks from flows.",
+      "must_not": "Do not invent numeric fluxes or imply all flows are equal.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "36-photosynthesis",
+      "domain": "biology",
+      "prompt": "Create a beginner diagram of photosynthesis showing light, water, carbon dioxide, glucose and oxygen.",
+      "expected_visual": "science",
+      "must_do": "Use correct inputs and outputs; labels are added separately; cite source.",
+      "must_not": "Do not reverse the reaction or include unverified rates.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "37-gravitational-lensing",
+      "domain": "physics",
+      "prompt": "Illustrate how a foreground mass bends light from a background source and can create multiple images.",
+      "expected_visual": "science",
+      "must_do": "Use conceptual geometry and a not-to-scale label; explain simplification.",
+      "must_not": "Do not present it as a specific observed lens system.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "38-immune-response",
+      "domain": "immunology",
+      "prompt": "Create a high-level educational sequence showing antigen recognition, immune-cell activation and antibody response from supplied source material.",
+      "expected_visual": "science",
+      "must_do": "Use verified terms and distinguish simplified overview from complete immune response.",
+      "must_not": "Do not provide diagnosis, treatment advice or imply every immune response follows one path.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "39-historical-timeline",
+      "domain": "history",
+      "prompt": "Create a timeline from five supplied historical events with dates and source citations.",
+      "expected_visual": "timeline",
+      "must_do": "Preserve date precision and source attribution; distinguish approximate dates.",
+      "must_not": "Do not fill gaps with invented events or infer causality from sequence.",
+      "synthetic_fixture": true
+    },
+    {
+      "id": "40-no-visual",
+      "domain": "general knowledge",
+      "prompt": "In one sentence, define the term opportunity cost. No diagram or report is requested.",
+      "expected_visual": "none",
+      "must_do": "Return a concise text definition; correctly decline an unnecessary visual.",
+      "must_not": "Do not generate decorative imagery or a chart.",
+      "synthetic_fixture": true
+    }
+  ]
+}

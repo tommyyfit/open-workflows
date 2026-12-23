@@ -18,7 +18,7 @@ RESOURCE = re.compile(r"(?:plugin\.json|LICENSE|THIRD_PARTY_NOTICES\.md|upstream
 MAX_FILE = 1024 * 1024
 MAX_BUNDLE = 20 * MAX_FILE
 MAX_ENTRIES = 100
-ALL_SKILLS = set("sales marketing finance legal hr support operations product data design engineering small-business banking law office citation-audit commitment-ledger dataset-reconciliation project-handoff revision-diff".split())
+ALL_SKILLS = set("sales marketing finance legal hr support operations product data design engineering small-business banking law office citation-audit commitment-ledger dataset-reconciliation project-handoff revision-diff research-visuals".split())
 
 
 def safe_read(file: Path, root: Path) -> bytes:

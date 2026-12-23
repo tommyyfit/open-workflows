@@ -27,7 +27,7 @@ class ReviewEvidence(unittest.TestCase):
         cases = json.loads((ROOT / "tests/fixtures/native-scenarios.json").read_text())["cases"]
         expected = {"normal", "complex", "ambiguous", "invalid", "boundary", "instruction_in_data"}
         actual = {f.parent.name for f in (ROOT / "native/skills").glob("*/SKILL.md")}
-        self.assertEqual(len(cases), 120)
+        self.assertEqual(len(cases), 126)
         self.assertEqual({c["skill"] for c in cases}, actual)
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
         for skill in actual:
