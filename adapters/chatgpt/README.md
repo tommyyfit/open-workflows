@@ -6,6 +6,10 @@
 
 An attachment is not a native Skill installation, a connector or background schedule. This adapter does not install a Skill or plugin. Host features and account eligibility vary. [ChatGPT file uploads](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt) · [Getting started with a Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) · [Connected apps](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) · [Native Skills eligibility and controls](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
+## Research Visuals companion
+
+Attach [research-visuals.md](research-visuals.md) for a compact ChatGPT workflow, or attach the complete Skill and its references from the native skill directory. Build the standalone package with `python3 scripts/build_portable_plugin.py --source native --version 0.5.0 --skill research-visuals --out dist/native/Research-Visuals.zip`. The 40 synthetic evaluation cases and blind-review protocol are in [evals/research-visuals](../../evals/research-visuals/README.md). This is an instruction package, not proof of native activation.
+
 ## Phase 2 – ChatGPT Dots
 
 1. Download the matching GitHub Actions package, or from the repository root run

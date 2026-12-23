@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openworkflows",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Review-first professional skills, including original workflows and credited adaptations.",
   "author": {
     "name": "TOMMYY"
@@ -12,7 +12,7 @@
       "interface": {
         "displayName": "OpenWorkflows",
         "shortDescription": "Professional work skills",
-        "longDescription": "Twenty evidence-led workflows for drafting and reviewing professional work.",
+        "longDescription": "Twenty-one evidence-led workflows for drafting, reviewing and visualizing professional work.",
         "developerName": "TOMMYY",
         "category": "Productivity",
         "capabilities": [],

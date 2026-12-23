@@ -1,8 +1,8 @@
 # OpenWorkflows
 
-**20 Agent Skills for work you can check before acting.** Turn meeting notes into a call brief, transaction exports into a reconciliation, or a messy table into a data-quality report. Use the instructions in chat or run supported calculations locally.
+**21 Agent Skills for work you can check before acting.** Turn meeting notes into a call brief, transaction exports into a reconciliation, or a messy table into a data-quality report. Use the instructions in chat or run supported calculations locally.
 
-[Try it in ChatGPT](#try-it-in-chatgpt) · [Run the local demo](#run-the-local-demo) · [Browse the 20 workflows](#workflow-directory) · [Build or integrate](#build-or-integrate) · [Repository layout](#repository-layout) · [Contribute](#contribute)
+[Try it in ChatGPT](#try-it-in-chatgpt) · [Run the local demo](#run-the-local-demo) · [Browse the 21 workflows](#workflow-directory) · [Build or integrate](#build-or-integrate) · [Repository layout](#repository-layout) · [Contribute](#contribute)
 
 ## Try it in ChatGPT
 
@@ -61,6 +61,7 @@ Each Skill has a `SKILL.md` that defines when to use it, what evidence it needs,
 | [Dataset Reconciliation](native/skills/dataset-reconciliation/SKILL.md) | Auditable matching across non-financial exports |
 | [Project Handoff](native/skills/project-handoff/SKILL.md) | A verifiable checkpoint for resuming work |
 | [Revision Diff](native/skills/revision-diff/SKILL.md) | Anchored material edits, moves and coverage gaps |
+| [Research Visuals](native/skills/research-visuals/SKILL.md) | Evidence-led charts, cutaways, maps and scientific visuals |
 
 [Try the five new Skills in chat](adapters/chatgpt/OpenWorkflows-Five-Skills.md) · [Why we picked them](docs/FIVE_SKILLS_RESEARCH.md)
 
@@ -79,11 +80,12 @@ The portable bundle does not configure or install the MCP server. The MCP compan
 
 | Location | Start here for… |
 | --- | --- |
-| [`native/skills/`](native/skills) | The 20 modular Skills and their supporting references |
+| [`native/skills/`](native/skills) | The 21 modular Skills and their supporting references |
 | [`adapters/chatgpt/`](adapters/chatgpt) | The no-install handbook and chat setup |
 | [`openworkflows/`](openworkflows) | The Python CLI, calculations and local MCP server |
 | [`scripts/`](scripts) | Package builders and synthetic benchmark |
 | [`tests/`](tests) | Regression tests, MCP smoke test and evaluation fixtures |
+| [`evals/research-visuals/`](evals/research-visuals) | 40-topic visual-selection and quality evaluation protocol |
 
 **Read one Skill end to end:** Open [Sales `SKILL.md`](native/skills/sales/SKILL.md) and its [supporting reference](native/skills/sales/references/upstream-methodology.md). Notice that the workflow defines a deliverable (agenda, questions, follow-up draft), flags missing attendee information, and stops short of emailing or editing a CRM. Use the same three checks when proposing a Skill: **what should trigger it, what evidence does it need, and what must it never do on its own?**
 

@@ -29,6 +29,8 @@ for a person. See tests for the XLSX copy and table missing-value cases.
    non-sensitive tasks. Report participant count, repeat use, limitations and
    failure modes; never transmit private inputs to maintainer analytics.
 
+**Visual evaluation:** see the [40-topic research-visuals blind evaluation](../evals/research-visuals/README.md). Its cases are separate from the 126 native Skill routing scenarios.
+
 **Status:** protocol and scenarios only; no live Plugin A/B experiment, no
 observed user time savings, no evidence of real adoption. Local SDK smoke,
 archive validation, and calculations do not measure host selection reliability.
