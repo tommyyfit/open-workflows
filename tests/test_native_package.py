@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM_SKILLS = set("sales marketing finance legal hr support operations product data design engineering small-business banking law office".split())
-NEW_SKILLS = set("citation-audit commitment-ledger dataset-reconciliation project-handoff revision-diff research-visuals".split())
+NEW_SKILLS = set("citation-audit commitment-ledger dataset-reconciliation project-handoff revision-diff research-visuals motion-graphics".split())
 SKILLS = UPSTREAM_SKILLS | NEW_SKILLS
 
 
