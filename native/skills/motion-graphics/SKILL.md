@@ -34,7 +34,7 @@ Use for motion graphics, product/brand launch films, product reveals, commercial
 ## Browser production workflow
 
 ### 1. Lock the brief
-Identify brand/product, audience, audience problem, single message, offer, CTA, platform, aspect ratio, duration, language, proof and available assets. Use [production brief](references/production-brief.md). Ask one focused question only if a missing fact materially changes the concept.
+Identify brand/product, audience, audience problem, single message, offer, CTA, platform, aspect ratio, duration, language, proof and available assets. Use [production brief](references/production-brief.md). Consult [browser toolchain](references/browser-toolchain.md), [studio architecture](references/browser-studio-architecture.md), [research and security audit](references/research-and-security-audit.md), and [evaluation suite](references/evaluation-suite.md). Ask one focused question only if a missing fact materially changes the concept.
 
 ### 2. Establish the truth set
 Separate confirmed facts, illustrative elements and unknown/unapproved claims. Use real supplied logos, product screenshots and approved footage. Label concept UI or mock product imagery as illustrative; never imply it is a real customer result.
