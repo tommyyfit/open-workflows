@@ -18,7 +18,7 @@ An instruction-only configuration does not grant tool permissions.
 
 ## Workflow selection
 
-- **motion-graphics**: Zero-cost local motion graphics, launch films and social ads. Use the individual [Skill](../../native/skills/motion-graphics/SKILL.md) and [free toolchain](../../native/skills/motion-graphics/references/free-toolchain.md); no paid APIs or credits.
+- **motion-graphics**: Browser-only Three.js motion graphics, launch films and social ads. Use the individual [Skill](../../native/skills/motion-graphics/SKILL.md) and [browser toolchain](../../native/skills/motion-graphics/references/free-toolchain.md); no installed desktop apps, paid APIs or credits.
 
 - **banking**: Unlevered discounted cash flow modeling
 - **data**: Decision-ready dashboard design
