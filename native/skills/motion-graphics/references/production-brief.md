@@ -1,42 +1,42 @@
-# Motion-graphics production brief
+# Browser motion-graphics production brief
 
 ## Project
 Working title:
 Brand / product:
 Platform:
 Format: 9:16 / 16:9 / 1:1
-Target duration:
+Duration:
 Language:
 Primary objective:
 
 ## Audience and message
-Specific audience:
+Audience:
 Audience problem:
 Single message:
-Offer / product truth:
-Desired action / CTA:
+Confirmed offer / product truth:
+CTA:
 
-## Proof and assets
+## Truth and assets
 Confirmed claims:
-Real portfolio / product screenshots:
-Approved logo files:
+Illustrative elements:
+Unapproved / unknown:
+Approved logos and screenshots:
 User footage:
-Voiceover:
-Music / sound assets and licences:
+Audio assets and licence:
 
 ## Visual direction
 Hook:
-Concept / visual metaphor:
+Concept:
 Art direction:
 Palette:
 Typography:
+3D hero object / environment:
+Camera choreography:
 Motion language:
-Camera / 3D approach:
 Sound design:
 
 ## Beat sheet
-
-| Time | Story purpose | On-screen copy | Visual / movement | Sound | Asset / truth status |
+| Time | Purpose | Copy | Scene / camera / movement | Sound | Truth status |
 |---|---|---|---|---|---|
 | 0–2 s | Hook | | | | |
 | 2–5 s | Problem | | | | |
@@ -44,12 +44,12 @@ Sound design:
 | 10–15 s | Benefit | | | | |
 | Final | CTA | | | | |
 
-## Export and QA
-Resolution:
+## Browser export
+Target resolution:
 Frame rate:
-Codec / container:
-Safe-area check:
-Spelling / claim check:
-Audio check:
-Playback check:
-Source project location:
+Preferred container:
+Detected supported MIME type:
+Audio track:
+Playback verified:
+Safe-area checked:
+Project source:
