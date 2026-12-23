@@ -9,7 +9,7 @@ description: "Create premium, reviewable motion-graphics videos, launch films an
 
 Turn a creative brief into a finished, polished motion-graphics film, launch video, product advertisement, Reel or Short. The objective is a real rendered video and reusable source project—not merely a prompt, storyboard or static mockup.
 
-This Skill is strictly **zero-cost**: no paid subscriptions, credits, hosted generation APIs, paid stock libraries, paid plugins, paid templates or paid rendering services. Use free and open-source tools locally. Do not route work to paid vidIQ, Canva AI, commercial cloud renderers or other metered services.
+This Skill is strictly **zero-cost**: no paid subscriptions, credits, hosted generation APIs, paid stock libraries, paid plugins, paid templates or paid rendering services. Use free and open-source tools locally. Do not route work to commercial cloud renderers or other credit-metered providers.
 
 ## Trigger
 
