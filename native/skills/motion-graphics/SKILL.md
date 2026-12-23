@@ -1,183 +1,101 @@
 ---
 name: motion-graphics
-description: "Create premium, reviewable motion-graphics videos, launch films and social ads with a zero-cost, local-first open-source production workflow."
+description: "Create premium motion-graphics videos, launch films and social ads directly in the browser with Three.js, WebGL/WebGPU and native web technologies, without paid services or installed desktop apps."
 ---
 
 # motion-graphics
 
 ## Purpose
+Create polished launch films, product reveals, commercial ads, Reels and Shorts through a browser-first production studio. The deliverable is an actual rendered video plus editable HTML/CSS/JavaScript source—not just a storyboard or prompt.
 
-Turn a creative brief into a finished, polished motion-graphics film, launch video, product advertisement, Reel or Short. The objective is a real rendered video and reusable source project—not merely a prompt, storyboard or static mockup.
-
-This Skill is strictly **zero-cost**: no paid subscriptions, credits, hosted generation APIs, paid stock libraries, paid plugins, paid templates or paid rendering services. Use free and open-source tools locally. Do not route work to commercial cloud renderers or other credit-metered providers.
+## Non-negotiable constraints
+- **Zero cost:** no subscriptions, credits, paid APIs, paid stock, paid templates, paid plugins or cloud rendering.
+- **No desktop installation:** do not require Blender, Audacity, Kdenlive, FFmpeg, Node.js, Python, npm or any other installed application for the standard workflow.
+- **Browser-first:** use HTML, CSS, JavaScript, Three.js, WebGL/WebGPU, SVG, Canvas, Web Audio API and browser-native recording/export capabilities.
+- **No silent external uploads:** keep user media local in the browser; never upload private footage or client assets to third-party services.
+- **No hidden setup:** CDN delivery of open-source browser libraries is allowed only when network access exists; disclose that internet access is required. Prefer pinned versions and integrity checks where feasible. Offer a self-contained alternative when practical.
+- **No surprise installation:** never ask the user to install tools as a prerequisite. Do not silently switch to a paid service if a browser capability is missing.
+- **Honest delivery:** distinguish authored source, live preview, recorded video, exported file, inspected file and validated final output.
 
 ## Trigger
-
-Use when the user requests:
-- a motion-graphics video, launch film, product reveal or commercial advertisement;
-- an Instagram Reel, Facebook Reel, YouTube Short or other short-form promo;
-- kinetic typography, animated UI, logo reveal, title sequence, infographic animation or 2D/3D motion design;
-- a reusable local video-production workflow or source project.
-
-Do not use this Skill for a static poster or still image unless it is one component of a video project.
-
-## Zero-cost operating contract
-
-1. **No spending.** Never initiate a paid tool, credit-based render, subscription, stock purchase, hosted AI generation, or paid export.
-2. **No hidden costs.** Before recommending software, distinguish genuinely free/open-source software from freemium products, trials, hosted services and tools with commercial licensing restrictions. Prefer the open-source options in [free toolchain](references/free-toolchain.md).
-3. **Local-first.** Keep source files, assets and renders on the user's machine or in the current working environment. Do not upload private footage or client assets to third-party services.
-4. **No surprise installation.** Do not install packages, download large model weights, change system settings or run untrusted scripts without explicit user approval. Explain disk, RAM, GPU and setup requirements first.
-5. **No paid fallback.** If a free local route is unavailable, reduce scope or deliver a source project; do not silently substitute a paid service.
-6. **No false completion.** Distinguish authored source, rendered output, inspected output and verified final export. Never claim a video exists or plays unless the file has been created and checked.
+Use for motion graphics, product/brand launch films, product reveals, commercials, Instagram/Facebook Reels, Shorts, kinetic typography, animated UI, 2D/3D motion design, logo reveals and browser-based creative tools.
 
 ## Creative quality bar
-
-- One specific audience, one clear promise, one primary action.
-- A strong, relevant visual hook in the first 0.5–1.5 seconds.
+- One audience, one promise, one primary action.
+- Strong visual hook in the first 0.5–1.5 seconds.
 - Every shot adds meaning, proof, emotion or forward motion.
-- Distinctive art direction rather than generic AI-looking templates.
-- Clear hierarchy, strong typography, deliberate negative space and readable mobile-safe text.
-- Motion with anticipation, acceleration, impact, settle, continuity and intentional easing.
-- Cohesive palette, grid, type system, lighting, depth and transition grammar.
-- Sound design that reinforces movement without overwhelming voice or message.
+- Original art direction; avoid generic AI-looking templates.
+- Strong typography, hierarchy, negative space and mobile-safe copy.
+- Intentional timing, anticipation, acceleration, impact, settle and transitions.
+- Cohesive palette, type system, lighting, depth, camera and sound.
 - One clear CTA, held long enough to read.
-- No fake statistics, fabricated testimonials, invented product features, misleading before/after claims or unapproved client logos.
+- Never invent metrics, testimonials, product features, customer outcomes or approvals.
 
-## Workflow
+## Browser production workflow
 
 ### 1. Lock the brief
-
-Identify the product/service, audience, audience problem, single message, offer, CTA, platform, aspect ratio, target duration, language, real proof and supplied assets.
-
-Use [production brief](references/production-brief.md). Ask one concise question only when a missing fact materially changes the concept. Otherwise make reasonable creative choices and label assumptions.
+Identify brand/product, audience, audience problem, single message, offer, CTA, platform, aspect ratio, duration, language, proof and available assets. Use [production brief](references/production-brief.md). Ask one focused question only if a missing fact materially changes the concept.
 
 ### 2. Establish the truth set
+Separate confirmed facts, illustrative elements and unknown/unapproved claims. Use real supplied logos, product screenshots and approved footage. Label concept UI or mock product imagery as illustrative; never imply it is a real customer result.
 
-Create three lists:
-- **Confirmed:** facts, offer details, portfolio items and claims supplied or verified.
-- **Illustrative:** fictional UI, abstract metaphors, mock products or concept visuals.
-- **Unknown / not approved:** anything that must not appear as fact.
+### 3. Design the film
+Develop up to three distinct directions internally and select the strongest. Write a timed beat sheet with exact copy, composition, focal point, action, camera movement, easing, transition, sound cue and asset provenance for every beat. Start with the story and art direction, not effects.
 
-Use authentic website screenshots, client-approved footage and real logos when available. If no real footage exists, create original vector, procedural or 3D scenes and avoid presenting them as client results.
-
-### 3. Develop the concept
-
-Develop up to three distinct creative directions internally. Select the strongest based on audience fit, hook, message clarity, proof, feasibility and brand fit. Present a compact concept and beat sheet before a substantial production when it helps the user understand the direction.
-
-Avoid generic stock montages, random glitch effects, endless zooms, excessive particles, decorative HUDs and meaningless transitions.
-
-### 4. Design the beat sheet
-
-For every beat specify:
-- time range and narrative purpose;
-- exact on-screen copy;
-- composition and focal point;
-- subject and action;
-- camera/object motion and easing;
-- transition;
-- sound cue;
-- required asset and whether it is real or illustrative.
-
-Keep copy concise. Never invent proof to fill an empty beat.
-
-### 5. Build with free local tools
-
-Choose the smallest reliable toolchain:
-- **SVG + HTML/CSS/JavaScript:** precise vector graphics, UI animation, kinetic typography, responsive layouts and deterministic scenes.
-- **Blender:** genuine 3D objects, camera animation, lighting, procedural materials, geometry nodes and compositing. Prefer Eevee for fast iteration; use Cycles selectively when its quality benefit justifies render time.
-- **FFmpeg:** frame assembly, compositing, transitions, audio mixing, encoding and media inspection.
-- **Kdenlive or Shotcut:** timeline editing and final assembly when a visual editor is useful.
-- **Natron:** node-based compositing when needed.
-- **Inkscape / GIMP / Krita:** vector and raster asset preparation.
-- **Audacity:** cleanup, sound editing and loudness inspection.
-
-Use Python only for deterministic automation and asset generation. Prefer simple, inspectable scripts and pinned dependencies. Do not introduce a framework or dependency without a clear benefit.
-
-If local browser rendering is needed, use an already-installed Chromium/Firefox and a local capture workflow. If a browser automation dependency is missing, ask before installing it. Do not assume a browser, Blender, FFmpeg or package is installed: check the actual environment first.
-
-### 6. Animate with intent
-
+### 4. Build the browser studio
 Use:
-- readable staging and strong silhouettes;
-- anticipation before important movement;
-- consistent easing curves and timing;
-- restrained overshoot and inertia;
-- match cuts, shape transitions and graphic continuity;
-- depth through scale, parallax, lighting and occlusion;
-- purposeful camera movement;
-- controlled motion blur, grain and glow only when they improve the result.
+- **Three.js** for 3D scenes, camera choreography, lighting, materials, particles, procedural geometry, glTF assets and real-time animation.
+- **WebGLRenderer** as the reliable default; consider **WebGPURenderer** when supported and when its newer node/TSL pipeline is useful. Feature-detect and retain a WebGL fallback.
+- **HTML/CSS/SVG** for crisp typography, UI, vector graphics, overlays, captions and controls.
+- **Canvas 2D** for procedural textures, 2D compositing and frame overlays.
+- **Web Audio API / Three.js Audio** for timing, original sound effects, mix and playback.
+- **MediaRecorder** with canvas `captureStream()` and audio tracks for browser-native video recording. Detect supported MIME types; do not assume a codec is available.
+- **WebCodecs** only as an optional advanced path when the browser exposes it; provide a fallback and never assume universal support.
 
-Avoid applying the same preset animation to every element. Create a visual rhythm with contrast: stillness, acceleration, impact and breathing room.
+The studio should have a clear preview, timeline/scene controls, play/pause, restart, quality/resolution controls, export/record action and a visible render/export status. Keep scene source editable and assets local. Do not add a dependency just for a minor visual effect.
 
-### 7. Build sound without paid libraries
+### 5. Use Three.js deliberately
+- Prefer a small number of high-quality hero objects and carefully composed environments over excessive geometry.
+- Use physically based materials, environment lighting, shadow control, reflection and transmission selectively.
+- Use instancing for repeated particles/objects and limit draw calls.
+- Add post-processing only when it strengthens the concept; watch GPU fill-rate and mobile performance.
+- Use smooth camera splines and deliberate focal-length/composition changes.
+- Respect GPU memory and provide quality tiers.
+- Load GLTF/GLB only from user-provided or licence-verified sources. Do not invent a product model or use unapproved trademarks.
 
-Use user-supplied audio, original recordings, self-created sound design or clearly licensed public-domain / CC0 assets. Verify the licence and attribution requirements of any downloaded asset. Never assume that a sound found online is free to use commercially. Do not reproduce copyrighted songs or imitate a named living artist.
+### 6. Motion and sound
+Use deliberate easing, anticipation, match cuts, graphic continuity, parallax, depth, controlled motion blur and restrained post effects. Avoid random glitch, constant zoom, generic HUD overlays and repetitive presets.
+Use user-supplied audio, original synthesized/recorded sound, or public-domain/CC0 audio with verified licensing. Do not assume online audio is free for commercial use. Do not reproduce copyrighted songs or imitate a named living artist.
 
-Balance music, effects and voiceover. Preserve intelligibility, use deliberate silence and avoid clipping. If no cleared music is available, create a restrained original sound bed or deliver without music.
+### 7. Record and export
+- Target 1080×1920, 9:16, 30 fps for vertical social output unless the brief says otherwise.
+- Record from the rendered canvas using `captureStream()`; include audio only after explicit user gesture and verify audio tracks.
+- Detect browser support with `MediaRecorder.isTypeSupported()`; select a supported format and state the actual container/codec.
+- If the browser only records in real time, explain that limitation. Do not claim deterministic frame-perfect export.
+- Keep a high-quality browser preview separate from the recorded deliverable.
+- Provide an editable project HTML/JS bundle and a recorded MP4/WebM when supported. Never promise MP4 if the browser only provides WebM.
+- Keep essential text inside platform safe areas.
 
-### 8. Render efficiently
-
-- Reuse cached assets and render only changed sections during iteration.
-- Preview at reduced resolution and frame rate before the final render.
-- Use deterministic seeds for procedural elements.
-- Keep a clean master project and a separate delivery export.
-- For vertical social output, target 1080×1920, 9:16, 30 fps unless the brief or available hardware requires a different verified setting.
-- Prefer MP4 / H.264 with AAC audio for broad compatibility when FFmpeg supports it.
-- Keep essential text and logos inside safe margins for platform UI.
-
-### 9. Quality assurance
-
-Inspect the actual rendered file. Check:
-- dimensions, aspect ratio, frame rate and duration;
-- scene order, pacing and continuity;
-- no black frames, missing assets, broken alpha or blank scenes;
-- no clipped, distorted or unreadable text;
-- spelling, diacritics and factual accuracy;
-- logo proportions and clear space;
-- motion smoothness and transition timing;
-- audio sync, loudness, clipping and abrupt endings;
-- CTA visibility and phone-size readability;
-- file opens and plays from beginning to end.
-
-If a check fails, fix the root cause. Do not re-render the entire film if only one scene needs correction.
+### 8. Quality assurance
+Inspect the actual export. Verify file existence, playback, duration, dimensions, aspect ratio, frame rate where measurable, scene order, no blank/black frames, no clipping, spelling, logo proportions, motion continuity, audio sync and CTA readability. If a browser cannot expose a reliable check, mark it unverified.
 
 ## TOMMYY.WEB brand preset
-
-Use when the project is for TOMMYY.WEB unless the user provides newer brand assets:
+Use unless newer brand assets are supplied:
 - Audience: small-business owners and local service providers.
 - Message: make the business offer clear, credible and easy for customers to act on.
 - Palette: navy `#0f1826`, deep blue `#132033`, sky blue `#38bdf8`, emerald `#10b981`, white `#ffffff`, muted text `#b5c0cf`.
-- Typography: Sora for expressive headlines; Inter for supporting text and UI. If unavailable locally, use a comparable installed sans-serif and disclose it.
-- Tone: confident, modern, precise, useful and premium; never loud, childish or overhyped.
-- Prefer real portfolio screenshots and approved client assets. Never invent client outcomes or present fictional website screens as completed client work.
+- Typography: Sora headlines; Inter supporting text and UI. If unavailable, use a comparable browser-safe sans-serif and disclose it.
+- Tone: confident, modern, precise, useful and premium.
+- Prefer real portfolio screenshots and approved client assets. Never invent outcomes or present fictional website screens as completed client work.
 
 ## Deliverables
+1. Browser studio / editable HTML, CSS and JavaScript source.
+2. Actual recorded video in a browser-supported format.
+3. Cover frame / thumbnail.
+4. Caption and CTA.
+5. Short README describing how to open the studio in a browser, network requirements and export format.
 
-When feasible, provide:
-1. final MP4;
-2. editable source project and assets;
-3. cover frame / thumbnail;
-4. caption and CTA;
-5. concise README with how to re-render locally and the exact free dependencies used.
-
-Keep the folder organized, for example:
-```
-project/
-  README.md
-  brief.md
-  src/
-  assets/
-  renders/
-  qa/
-```
-
-Report what was actually created and checked. If rendering is not possible in the current environment, deliver the source project and exact local render steps; do not pretend a final video was produced.
+If the current environment cannot execute or record the browser project, deliver the source and state exactly what remains unrendered. Do not claim that a preview or export was tested if it was not.
 
 ## Boundaries
-
-- No paid or credit-metered tools, APIs, stock, plugins, templates or cloud rendering.
-- No external publishing, posting, sending, account changes or deployment without explicit user approval.
-- No uploading private/client files to external services.
-- No fake claims, misleading proof, unlicensed music or unapproved logos.
-- No installing dependencies or downloading large models without permission.
-- No claim of Blender usage, GPU acceleration, render completion or QA unless verified.
+No paid or credit-metered services. No required desktop applications or command-line installation. No private media uploads. No unlicensed music, fabricated proof or unapproved logos. No external publishing or account changes without explicit approval.
