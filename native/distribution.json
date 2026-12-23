@@ -2,7 +2,7 @@
   "version": 1,
   "sha256": {
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "plugin.json": "3b2da1eb75b4d9c69ea2783be9eaeecee962bb7f60fcf0afc9fe623de3d971cb",
+    "plugin.json": "adf36f60e2a32e80f474d50841d59ce174a46d907c3f900f422baa2142dfedc6",
     "skills/banking/references/troubleshooting.md": "6459a442953e2859f38ce410402357b779c19fda2807a786c2b27dbc21513741",
     "skills/banking/references/upstream-methodology.md": "a95117a1d7e3926bfdbd5f68c6f5ddd33ea5cd8796757c486aaa825655aeb1fb",
     "skills/banking/SKILL.md": "71ddc2b2d433ad316f9d27eecb10df96ca7a474f3810c339e2be6d78d9217e02",
@@ -58,8 +58,8 @@
     "upstream-licenses/license-kwp.txt": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
     "upstream-licenses/license-law.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "upstream-licenses/license-office.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
-    "skills/motion-graphics/SKILL.md": "00fa297c16f20bf0a44c0c34d6b4a516b976555dba3805a296a9e0a69514cd40",
-    "skills/motion-graphics/references/free-toolchain.md": "23cd661bb8b8218ffc241197f578fb025a0f9bf83234e0298298dcbd5e5721d4",
-    "skills/motion-graphics/references/production-brief.md": "9cf3defcabf0fd8e2d3e52b02c5c1e5094ca612c3afd42148701ad521b4974fb"
+    "skills/motion-graphics/SKILL.md": "69c6dbbd1b54e87b300e7796d4f571e63ef7b1035ccf9f43baf6214d913318bf",
+    "skills/motion-graphics/references/free-toolchain.md": "010f0553eb1a45a81670ba4548e30e5b65aeb5a8b1ec3edac3fb1786b01e6940",
+    "skills/motion-graphics/references/production-brief.md": "cf5622d102841e4fdaceb2d36d80fc6eb200695905b54c7088545457e22f37e8"
   }
 }
