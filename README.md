@@ -62,7 +62,7 @@ Each Skill has a `SKILL.md` that defines when to use it, what evidence it needs,
 | [Project Handoff](native/skills/project-handoff/SKILL.md) | A verifiable checkpoint for resuming work |
 | [Revision Diff](native/skills/revision-diff/SKILL.md) | Anchored material edits, moves and coverage gaps |
 | [Research Visuals](native/skills/research-visuals/SKILL.md) | Evidence-led charts, cutaways, maps and scientific visuals |
-| [Motion Graphics](native/skills/motion-graphics/SKILL.md) | Zero-cost local motion graphics, launch films and social ads |
+| [Motion Graphics](native/skills/motion-graphics/SKILL.md) | Browser-only Three.js motion graphics, launch films and social ads |
 
 [Try the five new Skills in chat](adapters/chatgpt/OpenWorkflows-Five-Skills.md) · [Why we picked them](docs/FIVE_SKILLS_RESEARCH.md)
 
