@@ -13,7 +13,7 @@ for a person. See tests for the XLSX copy and table missing-value cases.
 
 ## Registered protocol for the host comparison
 
-1. Use [the 90 synthetic scenarios](../tests/fixtures/native-scenarios.json).
+1. Use [the 126 synthetic scenarios](../tests/fixtures/native-scenarios.json).
    Preselect cases before observing model outputs, with six categories per Skill.
 2. Run each case in fresh identical sessions with the same model, date, and
    tool permissions. A: plain ChatGPT. B: OpenWorkflows Skill in an eligible
