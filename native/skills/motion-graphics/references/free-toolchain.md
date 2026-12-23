@@ -1,46 +1,33 @@
-# Free local motion-graphics toolchain
+# Browser-only motion graphics stack
 
-All tools below are free to use and open-source. This list is a practical starting point, not a promise that every tool is installed on the user's machine. Verify current project licensing and platform support before commercial distribution.
+No desktop software installation is required for the standard workflow.
 
-## Core stack
+| Technology | Role |
+|---|---|
+| Three.js | 3D scenes, camera, lighting, materials, animation, GLTF/GLB |
+| WebGL 2 | Mature, broadly supported browser rendering |
+| WebGPU + Three.js WebGPURenderer | Modern GPU backend and TSL node materials when supported |
+| HTML / CSS / SVG | Typography, layouts, vectors, overlays, UI and captions |
+| Canvas 2D | Procedural graphics, compositing and textures |
+| Web Audio API | Audio timing, playback, synthesis and effects |
+| MediaRecorder + canvas.captureStream() | Browser-native real-time video recording |
+| WebCodecs | Optional advanced encoding path where supported |
 
-| Tool | Role | Use it for |
-|---|---|---|
-| Blender | 3D, animation, lighting, compositing | Product reveals, 3D typography, dimensional logo scenes, procedural environments |
-| FFmpeg | Media pipeline | Render assembly, transitions, audio mix, encoding, metadata and frame extraction |
-| HTML / CSS / SVG / JavaScript | Vector motion design | Kinetic typography, animated UI, shape systems, charts, transitions and lower thirds |
-| Kdenlive | Video editing | Timeline, sequencing, audio and final review |
-| Natron | Node compositor | Layer compositing, keying, masks and visual effects |
-| Inkscape | Vector authoring | Logos, icons, shapes, title assets |
-| GIMP / Krita | Raster and paint | Texture, cleanup, matte painting and image preparation |
-| Audacity | Audio editing | Cleanup, fades, sound effects and mix checks |
+## Renderer strategy
+Start with Three.js WebGLRenderer for compatibility. Feature-detect WebGPU and use WebGPURenderer only where its capabilities justify it. Keep a working WebGL fallback: WebGPURenderer is evolving and some features differ between backends. Do not assume WebGPU availability from the browser name alone.
 
-## Suggested production combinations
+## Export strategy
+Record the canvas stream with MediaRecorder and combine an audio stream when present. Detect supported formats at runtime using MediaRecorder.isTypeSupported(). Browser recording is generally real-time and codec support varies; do not promise MP4 unless the browser actually supports the selected MP4 MIME type. WebCodecs can provide a more advanced frame/encode pipeline, but it is not universally available and requires explicit fallback behavior.
 
-- **Fast typography-led Reel:** SVG/CSS animation + FFmpeg.
-- **Premium 2D/3D hybrid ad:** Blender Eevee + SVG overlays + FFmpeg.
-- **Footage-led commercial:** Kdenlive + FFmpeg + original or properly licensed audio.
-- **Complex compositing:** Blender compositor or Natron, then FFmpeg.
+## Performance
+- Use instancing for repeated objects and limit draw calls.
+- Keep geometry, texture sizes, shadows and post-processing appropriate to the target GPU.
+- Offer draft/standard/high preview quality.
+- Render at the requested output dimensions only when recording; avoid unnecessarily rendering the UI at 4K.
+- Test the scene at mobile viewport sizes as well as desktop.
 
-## Hardware-aware rendering
+## Assets and licensing
+Use user-supplied assets, original browser-generated graphics, or verified public-domain/CC0 assets. Record author, source, licence and attribution requirements. Never treat an accessible URL as proof of commercial-use rights.
 
-If the workstation has an NVIDIA GPU, check that Blender detects it before selecting GPU rendering. Prefer Eevee for rapid motion-design iteration. Use Cycles only for shots that need physically based light or reflections. Render a short preview first and monitor VRAM; do not assume every scene fits in GPU memory. A 12 GB RTX 3060 can be useful for moderate Blender scenes, but scene complexity, textures, samples and resolution determine actual performance.
-
-## Zero-cost asset policy
-
-Prefer:
-1. user's own footage, screenshots, logos and recordings;
-2. assets created directly in SVG, Blender or a paint application;
-3. public-domain or CC0 assets with source and licence recorded.
-
-Do not use a website's download button as proof of a commercial-use licence. Record source URL, author, licence, retrieval date and any attribution requirement. Do not use paid stock or free trials.
-
-## Local AI is optional, not required
-
-A locally run open-weight image model may be used only when:
-- it runs entirely on the user's own hardware;
-- the model and all add-on assets have a licence compatible with the intended use;
-- no hosted inference endpoint or paid credits are used;
-- the user has approved the model download and disk/GPU requirements.
-
-The default workflow must work without any generative model. Build original visuals with vector shapes, typography, Blender and the user's real assets.
+## Network and privacy
+A browser-only project can load Three.js from a pinned CDN, which requires internet access. This does not require installing an application or paying for a subscription, but it is not offline. Keep user media in local browser memory and do not send it to external services.
